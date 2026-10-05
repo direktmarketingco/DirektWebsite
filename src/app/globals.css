@@ -1,0 +1,362 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/*
+  DIREKT DESIGN TOKENS
+  --------------------
+  Color strategy: committed. Warm-tinted paper and ink, one signal orange that
+  floods whole frames (hero, final CTA) instead of sprinkling small accents.
+  Light by default; dark by system preference (tokens swap, art direction holds).
+
+  Shape rule: buttons and chips are full pills. Large frames use --radius-frame,
+  images and panels use --radius-card, inputs use --radius-field. Nothing else.
+*/
+:root {
+  --c-bg: oklch(0.975 0.004 75);
+  --c-surface: oklch(0.99 0.003 75);
+  --c-surface-2: oklch(0.94 0.006 75);
+  --c-ink: oklch(0.17 0.008 55);
+  --c-muted: oklch(0.43 0.01 60);
+  --c-line: oklch(0.86 0.006 70);
+  --c-accent: oklch(0.68 0.212 38);
+  --c-accent-ink: oklch(0.53 0.18 38);
+  --c-on-accent: oklch(0.17 0.008 55);
+  --c-band: oklch(0.17 0.008 55);
+  --c-on-band: oklch(0.96 0.004 75);
+  --c-band-muted: oklch(0.72 0.008 70);
+  --c-band-line: oklch(0.31 0.008 60);
+  --c-danger: oklch(0.5 0.19 27);
+  --c-success: oklch(0.5 0.13 150);
+  --shadow-tint: 40 20% 15%;
+
+  --radius-frame: 32px;
+  --radius-card: 18px;
+  --radius-field: 12px;
+  --header-h: 72px;
+  --frame-gap: 12px;
+
+  --grain-opacity: 0.05;
+
+  color-scheme: light;
+}
+
+@media (width < 768px) {
+  :root {
+    --radius-frame: 22px;
+    --radius-card: 14px;
+    --header-h: 64px;
+    --frame-gap: 8px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-bg: oklch(0.155 0.006 55);
+    --c-surface: oklch(0.19 0.007 55);
+    --c-surface-2: oklch(0.21 0.008 55);
+    --c-ink: oklch(0.95 0.004 75);
+    --c-muted: oklch(0.74 0.008 70);
+    --c-line: oklch(0.29 0.008 60);
+    --c-accent: oklch(0.7 0.2 40);
+    --c-accent-ink: oklch(0.75 0.16 44);
+    --c-on-accent: oklch(0.17 0.008 55);
+    --c-band: oklch(0.21 0.008 55);
+    --c-on-band: oklch(0.95 0.004 75);
+    --c-band-muted: oklch(0.74 0.008 70);
+    --c-band-line: oklch(0.33 0.008 60);
+    --c-danger: oklch(0.72 0.16 27);
+    --c-success: oklch(0.75 0.15 150);
+    --shadow-tint: 40 30% 2%;
+    --grain-opacity: 0.07;
+
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-accent: var(--c-accent);
+  --color-accent-ink: var(--c-accent-ink);
+  --color-on-accent: var(--c-on-accent);
+  --color-band: var(--c-band);
+  --color-on-band: var(--c-on-band);
+  --color-band-muted: var(--c-band-muted);
+  --color-band-line: var(--c-band-line);
+  --color-danger: var(--c-danger);
+  --color-success: var(--c-success);
+
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-frame: var(--radius-frame);
+  --radius-card: var(--radius-card);
+  --radius-field: var(--radius-field);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* ---------- Layout ---------- */
+
+/* Page container: fluid with generous margins, capped for ultra-wide screens. */
+@utility page-x {
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  @media (width >= 768px) {
+    padding-inline: 32px;
+  }
+  @media (width >= 1280px) {
+    padding-inline: 48px;
+  }
+}
+
+/* Inset frame: a full-bleed block that sits inside the viewport with a small gap. */
+@utility frame {
+  margin-inline: var(--frame-gap);
+  border-radius: var(--radius-frame);
+  overflow: clip;
+  isolation: isolate;
+}
+
+/* Section rhythm. Use the size that fits the content; do not pad everything the same. */
+@utility section-y {
+  padding-block: 96px;
+  @media (width >= 1024px) {
+    padding-block: 160px;
+  }
+}
+@utility section-y-sm {
+  padding-block: 64px;
+  @media (width >= 1024px) {
+    padding-block: 104px;
+  }
+}
+
+/* ---------- Typography (Mona Sans variable: wdth 75-125, wght 200-900) ---------- */
+
+@utility type-display {
+  font-size: clamp(3rem, 1.1rem + 7.4vw, 9.25rem);
+  line-height: 0.9;
+  font-weight: 790;
+  font-stretch: 112%;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+@utility type-h1 {
+  font-size: clamp(2.75rem, 1.3rem + 5.4vw, 7rem);
+  line-height: 0.92;
+  font-weight: 770;
+  font-stretch: 110%;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+@utility type-h2 {
+  font-size: clamp(2.25rem, 1.25rem + 3.9vw, 5.25rem);
+  line-height: 0.95;
+  font-weight: 750;
+  font-stretch: 108%;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+@utility type-h3 {
+  font-size: clamp(1.4rem, 1.15rem + 0.9vw, 2rem);
+  line-height: 1.1;
+  font-weight: 680;
+  font-stretch: 104%;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+/* Paragraph-sized statement type, Locomotive-style. */
+@utility type-statement {
+  font-size: clamp(1.75rem, 1.05rem + 2.7vw, 3.75rem);
+  line-height: 1.08;
+  font-weight: 560;
+  font-stretch: 100%;
+  letter-spacing: -0.028em;
+  text-wrap: pretty;
+}
+/* Narrow, tall list type for big typographic lists. */
+@utility type-condensed {
+  font-size: clamp(2.75rem, 0.9rem + 7.2vw, 8.75rem);
+  line-height: 0.86;
+  font-weight: 760;
+  font-stretch: 75%;
+  letter-spacing: -0.02em;
+}
+@utility type-lead {
+  font-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+  line-height: 1.45;
+  font-weight: 450;
+  text-wrap: pretty;
+}
+@utility type-small {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+@utility type-label {
+  font-size: 0.75rem;
+  line-height: 1.2;
+  font-weight: 650;
+  font-stretch: 112%;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@utility type-num {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+@utility shadow-soft {
+  box-shadow:
+    0 1px 2px hsl(var(--shadow-tint) / 0.06),
+    0 18px 40px -18px hsl(var(--shadow-tint) / 0.22);
+}
+
+/* ---------- Base ---------- */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + 16px);
+    interpolate-size: allow-keywords;
+  }
+
+  body {
+    background: var(--c-bg);
+    color: var(--c-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    font-weight: 430;
+    font-stretch: 100%;
+    font-kerning: normal;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 720;
+  }
+
+  ::selection {
+    background: var(--c-accent);
+    color: var(--c-on-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    img,
+    video {
+      filter: brightness(0.92);
+    }
+  }
+}
+
+/* Film grain over everything: keeps flat color fields from looking synthetic. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Motion helpers ---------- */
+
+/* Scroll-driven reveal. Browsers without support simply show the content. */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+/* Line-mask wrapper used by SplitText reveals (keeps descenders). */
+.split-line {
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+/* One marquee on the whole site: the channel strip under the hero. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 42s linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Native accordion (FAQ). Content height animates where supported. */
+details.faq::details-content {
+  block-size: 0;
+  overflow-y: clip;
+  transition:
+    block-size 420ms var(--ease-out-expo),
+    content-visibility 420ms allow-discrete;
+}
+details.faq[open]::details-content {
+  block-size: auto;
+}
+details.faq summary {
+  list-style: none;
+}
+details.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Horizontal scroll rails without a visible scrollbar. */
+.rail {
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+}
+.rail::-webkit-scrollbar {
+  display: none;
+}
+.rail > * {
+  scroll-snap-align: start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  details.faq::details-content {
+    transition: none;
+  }
+}
