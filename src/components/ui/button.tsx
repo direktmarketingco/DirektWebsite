@@ -5,8 +5,8 @@ import { ArrowSwap } from "./arrow";
 /**
  * Buttons are full pills. Four variants, one per surface:
  * - primary: ink on paper sections, the default call to action
- * - accent:  orange, for paper sections that need the strongest pull
- * - onAccent: ink pill used inside orange frames
+ * - accent:  red, for paper sections that need the strongest pull
+ * - onAccent: light pill with red text, used inside red frames
  * - outline: secondary action on any surface (inherits text color)
  */
 type Variant = "primary" | "accent" | "onAccent" | "outline";

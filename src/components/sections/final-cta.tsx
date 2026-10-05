@@ -17,7 +17,7 @@ type ContactRow = {
 };
 
 /**
- * The orange frame that closes every page, bookending the hero: a poster
+ * The red frame that closes every page, bookending the hero: a poster
  * title, direct lines (WhatsApp, Viber when set, email) and the free audit
  * form on a paper panel.
  */

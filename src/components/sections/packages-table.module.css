@@ -4,7 +4,7 @@
   - Tablet: each package splits into details (left) and features (right).
   - Desktop: three columns share row tracks (subgrid), so names, prices,
     feature lists and buttons line up across the table. The recommended
-    column rises above the top hairline with a 4px orange rule.
+    column rises above the top hairline with a 4px red rule.
 */
 
 .table {
@@ -40,7 +40,7 @@
   border-top: 1px solid var(--c-line);
 }
 
-/* The recommended column carries its own orange rule instead of the hairline,
+/* The recommended column carries its own red rule instead of the hairline,
    and sits above the table's top hairline where it rises past it. Extra top
    padding on small screens makes room for its label above the name. */
 .column.recommended {

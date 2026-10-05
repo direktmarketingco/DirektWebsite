@@ -5,7 +5,7 @@ import { Arrow } from "@/components/ui/arrow";
 
 /**
  * Localized 404, rendered inside the [lang] layout (unknown paths reach it through
- * the [...rest] catch-all). An orange poster: the title at poster scale and the
+ * the [...rest] catch-all). A red poster: the title at poster scale and the
  * brand arrow that has taken a detour. Reaching for the way home straightens it.
  */
 export default async function NotFound() {

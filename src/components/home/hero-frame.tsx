@@ -4,7 +4,7 @@ import { useRef, type ReactNode } from "react";
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
 
 /**
- * The hero's orange frame. As the page moves on, it recedes: one scrubbed
+ * The hero's red frame. As the page moves on, it recedes: one scrubbed
  * value (--recede, 0 to 1) that hero.module.css turns into a slightly smaller
  * frame with softer corners and content that lags behind. The value is read
  * by CSS, so the tween stays correct across breakpoints and radius tokens.

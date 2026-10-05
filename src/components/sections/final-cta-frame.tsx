@@ -6,7 +6,7 @@ import { gsap, useGSAP } from "@/lib/gsap";
 const DESKTOP = "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
 
 /**
- * The orange closing frame. On desktop it opens to its full width as it
+ * The red closing frame. On desktop it opens to its full width as it
  * arrives (a clip-path scrubbed by scroll), mirroring the hero receding at the
  * top of the page. Content is server-rendered; this only adds the motion.
  */

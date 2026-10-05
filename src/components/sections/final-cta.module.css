@@ -44,7 +44,7 @@
   transition: transform 450ms var(--ease-out-expo);
 }
 
-/* Keyboard focus: the same fill as hover plus an ink ring (orange would vanish on orange). */
+/* Keyboard focus: the same fill as hover plus an ink ring (red would vanish on red). */
 .row:focus-visible {
   color: var(--c-accent);
   outline: 2px solid var(--c-on-accent);

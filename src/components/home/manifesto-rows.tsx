@@ -6,7 +6,7 @@ import styles from "./manifesto.module.css";
 
 /**
  * Scroll-scrubbed ledger rows. Per row, tied to its own scroll range: an
- * orange bar strikes through each line of the old way while it dims, the
+ * red bar strikes through each line of the old way while it dims, the
  * brand arrow slides in along its own direction, and the real thing wipes in
  * from the left. Without motion the server markup is already the end state.
  */

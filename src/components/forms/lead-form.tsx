@@ -7,6 +7,8 @@ import { submitLead, type LeadState } from "@/app/actions";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { Locale } from "@/i18n/config";
 import { ArrowSwap } from "@/components/ui/arrow";
+import { site, whatsappLink } from "@/content/site";
+import { format } from "@/lib/format";
 
 type Tone = "paper" | "band";
 
@@ -68,6 +70,50 @@ export function LeadForm({
       >
         <p className="type-h2">{copy.successTitle}</p>
         <p className={`type-lead mt-4 max-w-[36ch] ${muted}`}>{copy.successBody}</p>
+      </motion.div>
+    );
+  }
+
+  // No lead delivery configured on the server: hand the visitor a ready-made
+  // WhatsApp message and email instead, so the button always gets them to us.
+  if (state.status === "error" && state.reason === "notConfigured" && state.values) {
+    const v = state.values;
+    const message = format(copy.fallbackMessage, {
+      link: v.link,
+      contact: v.contact,
+      name: v.name || "-",
+      message: v.message || "-",
+    });
+    const mailto = `mailto:${site.contact.email}?subject=${encodeURIComponent(copy.fallbackSubject)}&body=${encodeURIComponent(message)}`;
+    return (
+      <motion.div
+        role="status"
+        initial={reduce ? false : { opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease }}
+        className={`${text} ${className}`}
+      >
+        <p className="type-h2">{copy.fallbackTitle}</p>
+        <p className={`type-lead mt-4 max-w-[38ch] ${muted}`}>{copy.fallbackBody}</p>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a
+            href={whatsappLink(message)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`group inline-flex h-14 items-center justify-center gap-3 rounded-full px-8 text-[1.0625rem] font-[660] transition-colors duration-300 ${
+              band ? "bg-on-band text-band hover:bg-accent hover:text-on-accent" : "bg-ink text-bg hover:bg-accent hover:text-on-accent"
+            }`}
+          >
+            {copy.fallbackWhatsApp}
+            <ArrowSwap />
+          </a>
+          <a
+            href={mailto}
+            className="inline-flex h-14 items-center justify-center rounded-full border border-current/25 px-8 text-[1.0625rem] font-[620] transition-colors duration-300 hover:border-current"
+          >
+            {copy.fallbackEmail}
+          </a>
+        </div>
       </motion.div>
     );
   }

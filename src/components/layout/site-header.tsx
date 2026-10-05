@@ -41,8 +41,8 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
           <NavLinks items={items} label={dict.nav.main} className="mx-auto hidden lg:block" />
 
           <div className="flex items-center gap-3">
-            <LanguageSwitch locale={locale} label={dict.nav.language} className="hidden sm:flex" />
-            <ButtonLink href={audit} variant="primary" className="hidden md:inline-flex">
+            <LanguageSwitch locale={locale} label={dict.nav.language} className="max-sm:hidden" />
+            <ButtonLink href={audit} variant="primary" className="max-md:hidden">
               {dict.cta.audit}
             </ButtonLink>
             <MobileMenu

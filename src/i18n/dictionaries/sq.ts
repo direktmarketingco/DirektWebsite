@@ -43,6 +43,7 @@ const sq: Dictionary = {
       title: "Direkt te klienti juaj i radhës.",
       titleLead: "Direkt te klienti",
       titleTail: "juaj i radhës.",
+      carousel: { pause: "Ndalo fotot", play: "Luaj fotot", show: "Shfaq foton {n}" },
       sub: "Rrjete sociale, reklama, foto e video dhe website për bizneset në Shqipëri dhe Kosovë. Një ekip, numra të qartë çdo muaj.",
     },
     channels: {
@@ -422,6 +423,13 @@ const sq: Dictionary = {
       notConfigured:
         "Formulari ende nuk është i lidhur. Ju lutemi na shkruani në WhatsApp ose me email.",
     },
+    fallbackTitle: "Edhe një prekje.",
+    fallbackBody: "Na i dërgoni të dhënat direkt në WhatsApp ose me email. Gjithçka është shkruar gati për ju.",
+    fallbackWhatsApp: "Dërgoni në WhatsApp",
+    fallbackEmail: "Dërgoni me email",
+    fallbackSubject: "Kërkesë për analizë falas",
+    fallbackMessage:
+      "Përshëndetje Direkt! Do të doja një analizë falas.\nProfili ose website-i: {link}\nMë përgjigjuni te: {contact}\nEmri: {name}\nMesazhi: {message}",
     privacyBefore: "Këto të dhëna i përdorim vetëm për t'ju përgjigjur. Lexoni ",
     privacyLink: "njoftimin e privatësisë",
     privacyAfter: ".",

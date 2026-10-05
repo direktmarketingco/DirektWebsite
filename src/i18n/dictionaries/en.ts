@@ -44,6 +44,7 @@ const en = {
       title: "Straight to your next customer.",
       titleLead: "Straight to your",
       titleTail: "next customer.",
+      carousel: { pause: "Pause photos", play: "Play photos", show: "Show photo {n}" },
       sub: "Social media, ads, content and websites for businesses in Albania and Kosovo. One team, clear numbers every month.",
     },
     channels: {
@@ -423,6 +424,13 @@ const en = {
       notConfigured:
         "Our form is not connected yet. Please message us on WhatsApp or by email instead.",
     },
+    fallbackTitle: "One last tap.",
+    fallbackBody: "Send your details straight to us on WhatsApp or by email. Everything is already written for you.",
+    fallbackWhatsApp: "Send on WhatsApp",
+    fallbackEmail: "Send by email",
+    fallbackSubject: "Free audit request",
+    fallbackMessage:
+      "Hello Direkt! I would like a free audit.\nProfile or website: {link}\nReply to: {contact}\nName: {name}\nMessage: {message}",
     privacyBefore: "We only use these details to reply to you. Read our ",
     privacyLink: "privacy notice",
     privacyAfter: ".",

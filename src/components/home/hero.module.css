@@ -1,5 +1,5 @@
 /*
-  Hero. The orange frame fills the first viewport under the header.
+  Hero. The red frame fills the first viewport under the header.
   --recede (0 to 1) is scrubbed by hero-frame.tsx while the page scrolls on:
   the frame shrinks a little toward its bottom edge and its corners soften.
   Without JS, or with reduced motion, it simply stays 0.
@@ -15,7 +15,7 @@
   transform-origin: 50% 100%;
 }
 
-/* The global focus ring and selection are orange; on orange they would vanish. */
+/* The global focus ring and selection are red; on the red frame they would vanish. */
 .root :focus-visible {
   outline-color: var(--c-on-accent);
 }
@@ -25,6 +25,8 @@
 }
 
 .content {
+  position: relative;
+  z-index: 3;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -105,7 +107,17 @@
   border-radius: 999px;
   overflow: hidden;
   isolation: isolate;
-  background: color-mix(in oklch, var(--c-on-accent) 14%, transparent);
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+}
+
+.chipArrow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.4em;
+  height: 0.4em;
+  translate: -50% -50%;
 }
 
 .chipPhoto {
@@ -204,4 +216,161 @@
     opacity: 0;
     transform: translateY(1.25rem);
   }
+}
+
+/* ---------- Photo carousel behind the headline ---------- */
+
+.slides {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.4s var(--ease-out-quart);
+}
+.slide[data-active] {
+  opacity: 1;
+  z-index: 1;
+}
+
+.slideImg {
+  object-fit: cover;
+}
+
+/* Legibility: darker at the top (headline) and the bottom (copy and buttons),
+   with a red wash rising from the bottom-left corner to keep the brand present. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    radial-gradient(85% 70% at 0% 100%, color-mix(in oklch, var(--c-accent) 52%, transparent) 0%, transparent 72%),
+    linear-gradient(
+      180deg,
+      oklch(0.14 0.005 30 / 0.66) 0%,
+      oklch(0.14 0.005 30 / 0.3) 36%,
+      oklch(0.14 0.005 30 / 0.42) 62%,
+      oklch(0.14 0.005 30 / 0.86) 100%
+    );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slide[data-active] .slideImg {
+    animation: hero-kenburns 7.6s linear both;
+  }
+  .slide[data-active]:not([data-running]) .slideImg {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes hero-kenburns {
+  from {
+    scale: 1.1;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+/* Controls: one progress bar per photo (each is a button) and pause / play. */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.bars {
+  display: flex;
+  gap: 6px;
+}
+
+.bar {
+  position: relative;
+  width: clamp(1.75rem, 1.2rem + 1.4vw, 2.75rem);
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.bar::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 3px;
+  translate: 0 -50%;
+  border-radius: 99px;
+  background: color-mix(in oklch, var(--c-on-accent) 32%, transparent);
+  transition: background-color 0.3s;
+}
+.bar:hover::before {
+  background: color-mix(in oklch, var(--c-on-accent) 60%, transparent);
+}
+
+.barFill {
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 3px;
+  translate: 0 -50%;
+  border-radius: 99px;
+  background: var(--c-accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+.barFill[data-state="done"] {
+  transform: scaleX(1);
+}
+.barFill[data-state="active"] {
+  animation-name: hero-bar;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+.barFill[data-state="active"]:not([data-running]) {
+  animation-play-state: paused;
+}
+
+@keyframes hero-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 36px;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklch, var(--c-on-accent) 35%, transparent);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: border-color 0.3s, background-color 0.3s;
+}
+.toggle:hover {
+  border-color: var(--c-on-accent);
+  background: color-mix(in oklch, var(--c-on-accent) 10%, transparent);
+}
+
+/* Pause: two bars. Play: a triangle. Drawn shapes, not an icon set. */
+.toggleGlyph {
+  width: 9px;
+  height: 10px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.toggleGlyph[data-playing] {
+  background: none;
+  clip-path: none;
+  border-inline: 3px solid currentColor;
 }

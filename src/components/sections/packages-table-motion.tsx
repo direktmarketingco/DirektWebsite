@@ -9,7 +9,7 @@ const COMPACT = "(max-width: 1023.98px) and (prefers-reduced-motion: no-preferen
 /**
  * Builds the packages table in sequence when it scrolls into view: the
  * hairlines draw, the recommended column grows up from the baseline and gets
- * its orange rule, then each column's rows rise in order. Server-rendered
+ * its red rule, then each column's rows rise in order. Server-rendered
  * content is untouched without JavaScript or with reduced motion.
  */
 export function PackagesTableMotion({

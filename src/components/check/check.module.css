@@ -164,7 +164,7 @@
   box-shadow: inset 0 0 0 1px var(--c-ink);
 }
 
-/* Feedback on pick: an orange pass, then it settles. Restarted by remounting. */
+/* Feedback on pick: a red pass, then it settles. Restarted by remounting. */
 .flash {
   position: absolute;
   inset: 0;

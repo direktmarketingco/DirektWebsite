@@ -4,7 +4,7 @@
 /*
   DIREKT DESIGN TOKENS
   --------------------
-  Color strategy: committed. Warm-tinted paper and ink, one signal orange that
+  Color strategy: committed. Lightly warm paper and true black ink, one signal red that
   floods whole frames (hero, final CTA) instead of sprinkling small accents.
   Light by default; dark by system preference (tokens swap, art direction holds).
 
@@ -15,19 +15,20 @@
   --c-bg: oklch(0.975 0.004 75);
   --c-surface: oklch(0.99 0.003 75);
   --c-surface-2: oklch(0.94 0.006 75);
-  --c-ink: oklch(0.17 0.008 55);
+  --c-ink: oklch(0.16 0.005 30);
   --c-muted: oklch(0.43 0.01 60);
   --c-line: oklch(0.86 0.006 70);
-  --c-accent: oklch(0.68 0.212 38);
-  --c-accent-ink: oklch(0.53 0.18 38);
-  --c-on-accent: oklch(0.17 0.008 55);
-  --c-band: oklch(0.17 0.008 55);
+  /* Signal red. Light text on it (AA 4.6:1); dark text on red would fail. */
+  --c-accent: oklch(0.555 0.22 27);
+  --c-accent-ink: oklch(0.5 0.19 27);
+  --c-on-accent: oklch(0.985 0.003 75);
+  --c-band: oklch(0.16 0.005 30);
   --c-on-band: oklch(0.96 0.004 75);
   --c-band-muted: oklch(0.72 0.008 70);
   --c-band-line: oklch(0.31 0.008 60);
   --c-danger: oklch(0.5 0.19 27);
   --c-success: oklch(0.5 0.13 150);
-  --shadow-tint: 40 20% 15%;
+  --shadow-tint: 10 15% 12%;
 
   --radius-frame: 32px;
   --radius-card: 18px;
@@ -57,16 +58,16 @@
     --c-ink: oklch(0.95 0.004 75);
     --c-muted: oklch(0.74 0.008 70);
     --c-line: oklch(0.29 0.008 60);
-    --c-accent: oklch(0.7 0.2 40);
-    --c-accent-ink: oklch(0.75 0.16 44);
-    --c-on-accent: oklch(0.17 0.008 55);
-    --c-band: oklch(0.21 0.008 55);
+    --c-accent: oklch(0.555 0.22 27);
+    --c-accent-ink: oklch(0.69 0.18 25);
+    --c-on-accent: oklch(0.985 0.003 75);
+    --c-band: oklch(0.21 0.006 30);
     --c-on-band: oklch(0.95 0.004 75);
     --c-band-muted: oklch(0.74 0.008 70);
     --c-band-line: oklch(0.33 0.008 60);
     --c-danger: oklch(0.72 0.16 27);
     --c-success: oklch(0.75 0.15 150);
-    --shadow-tint: 40 30% 2%;
+    --shadow-tint: 10 30% 2%;
     --grain-opacity: 0.07;
 
     color-scheme: dark;

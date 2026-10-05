@@ -45,17 +45,17 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ lan
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
-            background: "#ff5b1f",
+            background: "#d41a1f",
             borderRadius: 36,
             padding: "56px 64px",
-            color: "#17120f",
+            color: "#fbfaf8",
             fontFamily: font ? "Mona Sans" : undefined,
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
             <svg width="56" height="56" viewBox="0 0 32 32">
-              <rect width="32" height="32" rx="9" fill="#17120f" />
-              <path d="M11.3 9.25h11.5v11.5h-3.2v-6.1l-8.1 8.1-2.3-2.3 8.1-8.1h-6z" fill="#ff5b1f" />
+              <rect width="32" height="32" rx="9" fill="#fbfaf8" />
+              <path d="M11.3 9.25h11.5v11.5h-3.2v-6.1l-8.1 8.1-2.3-2.3 8.1-8.1h-6z" fill="#d41a1f" />
             </svg>
             <div style={{ fontSize: 44, fontWeight: 800, letterSpacing: "-0.04em" }}>direkt</div>
           </div>
