@@ -23,6 +23,16 @@ Albanian browser language, then country on Vercel, then English).
 
 Other scripts: `npm run build`, `npm run start`, `npm run lint`, `npm run typecheck`.
 
+### Run it with Docker (self-hosting)
+
+```bash
+docker compose up -d --build
+```
+
+Serves the site on `127.0.0.1:3001` (put Nginx with TLS in front). `NEXT_PUBLIC_SITE_URL` is set
+as a build argument in `docker-compose.yml`. Put `LEAD_WEBHOOK_URL=...` in a `.env` file next to
+it so the free-audit form delivers leads; without it the form asks visitors to use WhatsApp or email.
+
 ## Structure
 
 ```
