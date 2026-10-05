@@ -1,0 +1,140 @@
+/*
+  Services showcase on the ink band.
+  Layout and spacing live in Tailwind classes; this file holds the type of the
+  sticky index, its state machine (past / active / next) and the photo hover.
+  Never set display here on elements that also toggle display with Tailwind.
+*/
+
+/* ---------- Sticky index (desktop) ---------- */
+
+.index {
+  padding-block: calc(var(--header-h) * 0.5);
+}
+
+.list {
+  font-size: clamp(2.5rem, 0.6rem + 3.9vw, 5.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.08em;
+}
+
+/* Short laptop screens: keep all five names inside the viewport. */
+@media (max-height: 820px) {
+  .list {
+    font-size: clamp(2.25rem, 0.4rem + 3.3vw, 4.25rem);
+  }
+}
+
+.item {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  padding-block: 0.05em;
+  color: var(--c-on-band);
+  font-size: inherit;
+  line-height: 0.92;
+  font-weight: 740;
+  font-stretch: 78%;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+  text-decoration: none;
+  transform-origin: 0 50%;
+  transition:
+    opacity 450ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.item:hover,
+.item:focus-visible {
+  transform: translateX(0.07em);
+}
+
+/* Dim only once scroll tracking is live. */
+.index[data-tracking] .item {
+  opacity: 0.26;
+}
+.index[data-tracking] .item:hover,
+.index[data-tracking] .item:focus-visible {
+  opacity: 0.62;
+}
+.index[data-tracking] .item[data-state="active"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* The arrow box is always reserved, so a name never rewraps when it lights up. */
+.arrow {
+  position: relative;
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-left: 0.16em;
+  overflow: hidden;
+  vertical-align: 0.02em;
+}
+
+.arrowGlyph {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: translate(-115%, 115%);
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.index[data-tracking] [data-state="active"] .arrowGlyph {
+  transform: translate(0, 0);
+  transition-delay: 120ms;
+}
+.index[data-tracking] [data-state="past"] .arrowGlyph {
+  transform: translate(115%, -115%);
+}
+
+/* ---------- Panels ---------- */
+
+.panelName {
+  font-size: clamp(2.4rem, 1.5rem + 4.2vw, 3.75rem);
+  line-height: 0.92;
+  font-weight: 740;
+  font-stretch: 78%;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.short {
+  font-weight: 540;
+  line-height: 1.16;
+  max-width: 26ch;
+}
+
+.photoFrame {
+  border-radius: var(--radius-card);
+}
+
+.photoZoom {
+  transform-origin: 50% 60%;
+  transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Pointing at the panel link previews the move: the photo leans in. */
+.panel:has(.more:hover) .photoZoom,
+.panel:has(.more:focus-visible) .photoZoom {
+  transform: scale(1.025);
+}
+
+.more {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item,
+  .arrowGlyph,
+  .photoZoom {
+    transition: none;
+  }
+  .item:hover,
+  .item:focus-visible,
+  .panel:has(.more:hover) .photoZoom,
+  .panel:has(.more:focus-visible) .photoZoom {
+    transform: none;
+  }
+}

@@ -1,0 +1,79 @@
+.root {
+  padding-block: 4.5rem 6rem;
+}
+@media (width >= 1024px) {
+  .root {
+    padding-block: 6rem 10rem;
+  }
+}
+
+.list {
+  margin-top: 3.5rem;
+}
+@media (width >= 1024px) {
+  .list {
+    margin-top: 6rem;
+  }
+}
+
+.row {
+  padding-block: 1.5rem 1.75rem;
+}
+.row:last-child {
+  border-bottom: 1px solid var(--c-line);
+}
+@media (width >= 1024px) {
+  .row {
+    padding-block: 2.25rem 2.5rem;
+  }
+}
+
+/*
+  The old way. Condensed width of the same family, struck in signal orange and
+  dimmed to about 40% ink (still 3:1 at this size). --dim is scrubbed by
+  manifesto-rows.tsx; this is the resting, final state.
+*/
+.from {
+  --dim: 0.42;
+  display: block;
+  font-stretch: 80%;
+  font-weight: 540;
+  color: color-mix(in oklch, var(--c-ink) calc(var(--dim) * 100%), transparent);
+  text-decoration-line: line-through;
+  text-decoration-color: var(--c-accent);
+  text-decoration-thickness: 0.07em;
+}
+
+/* With motion, the native strike gives way to one bar per line that can draw. */
+.list[data-animated] .from {
+  text-decoration-line: none;
+}
+
+.strikeLine {
+  position: relative;
+  display: block;
+  width: fit-content;
+}
+.strikeLine::after {
+  content: "";
+  position: absolute;
+  left: -0.05em;
+  right: -0.05em;
+  top: 0.56em;
+  height: 0.07em;
+  background: var(--c-accent);
+  transform: scaleX(var(--strike, 1));
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+.arrow {
+  display: inline-block;
+  line-height: 1;
+}
+
+/* The real thing: full ink, a touch heavier than the struck line. */
+.to {
+  font-weight: 600;
+  color: var(--c-ink);
+}

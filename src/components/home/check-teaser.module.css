@@ -1,0 +1,96 @@
+/* Check teaser: a thin progress rule and three big answer pills. */
+
+.track {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--c-ink) 12%, transparent);
+}
+
+.fill {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  border-radius: inherit;
+  background: var(--c-ink);
+}
+
+.answer {
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  height: 4.25rem;
+  padding-inline: 1.75rem 1.5rem;
+  overflow: hidden;
+  border: 1.5px solid color-mix(in oklch, var(--c-ink) 24%, transparent);
+  border-radius: 999px;
+  color: var(--c-ink);
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  line-height: 1;
+  font-weight: 640;
+  font-stretch: 106%;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  transition:
+    color 0.45s var(--ease),
+    border-color 0.45s var(--ease),
+    transform 0.3s var(--ease);
+}
+
+@media (min-width: 768px) {
+  .answer {
+    height: 4.75rem;
+    padding-inline: 2rem 1.75rem;
+  }
+}
+
+/* Ink rises from below, the way the brand arrow moves: forward and up. */
+.answer::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--c-ink);
+  transform: translateY(102%);
+  transition: transform 0.55s var(--ease);
+}
+
+.answer:active {
+  transform: scale(0.985);
+}
+
+.answer:focus-visible {
+  border-color: var(--c-ink);
+  border-radius: 999px;
+  color: var(--c-bg);
+}
+
+.answer:focus-visible::before {
+  transform: translateY(0);
+}
+
+@media (hover: hover) {
+  .answer:hover {
+    border-color: var(--c-ink);
+    color: var(--c-bg);
+  }
+
+  .answer:hover::before {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .answer,
+  .answer::before {
+    transition: none;
+  }
+}

@@ -232,7 +232,8 @@
     background: var(--c-bg);
     color: var(--c-ink);
     font-family: var(--font-sans);
-    font-size: 1.0625rem;
+    /* Body grows with the screen: 16px on phones to 19px on wide desktops. */
+    font-size: clamp(1rem, 0.93rem + 0.28vw, 1.1875rem);
     line-height: 1.55;
     font-weight: 430;
     font-stretch: 100%;

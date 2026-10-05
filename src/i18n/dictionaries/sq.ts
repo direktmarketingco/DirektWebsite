@@ -83,6 +83,8 @@ const sq: Dictionary = {
     services: {
       title: "Pesë shërbime. Një ekip që i lidh bashkë.",
       sub: "Zgjidhni një, ose na lini të merremi me gjithçka. Çdo shërbim matet me të njëjtin qëllim: më shumë klientë.",
+      indexLabel: "Pesë shërbimet",
+      more: "Shihni gjithçka që përfshihet",
     },
     market: {
       title: "Klientët tuaj janë tashmë në telefon.",
@@ -108,6 +110,7 @@ const sq: Dictionary = {
         },
       ],
       note: "Shtrirja e reklamave është audienca që çdo platformë u raporton reklamuesve. Nuk është e njëjtë me numrin e personave unikë.",
+      newTab: "hapet në një skedë të re",
     },
     process: {
       title: "Për të filluar mjafton një bisedë.",
@@ -168,6 +171,8 @@ const sq: Dictionary = {
       sampleLabel: "Shembull raporti. Numrat janë ilustrues.",
       month: "Shtator",
       business: "Kafene në Tiranë",
+      sheetTitle: "Raport mujor",
+      deltaNote: "Ndryshimi krahasuar me muajin e mëparshëm.",
       kpis: [
         { label: "Mesazhe të marra", value: "184", delta: "+23%", good: true },
         { label: "Kosto për mesazh", value: "1,42 €", delta: "−12%", good: true },
@@ -389,6 +394,7 @@ const sq: Dictionary = {
     phone: "Telefon",
     hoursTitle: "Orari i punës",
     hours: "E hënë deri të premte, 9:00 deri 18:00",
+    locationTitle: "Ku na gjeni",
     nextTitle: "Çfarë ndodh më pas",
     next: [
       "Shohim faqet, reklamat dhe website-in tuaj.",
@@ -438,6 +444,7 @@ const sq: Dictionary = {
     unsure: "Nuk e di",
     back: "Mbrapa",
     progress: "Pyetja {n} nga {total}",
+    keysHint: "Ose përgjigjuni me tastet 1, 2 dhe 3.",
     questions: [
       {
         area: "content",
@@ -527,6 +534,8 @@ const sq: Dictionary = {
     result: {
       title: "Rezultati juaj",
       outOf: "nga 100",
+      areasTitle: "Sipas fushave",
+      areaScore: "{score} nga {max}",
       bands: {
         low: {
           title: "Shumë hapësirë për rritje",
@@ -598,6 +607,7 @@ const sq: Dictionary = {
     rights: "Të gjitha të drejtat e rezervuara.",
     registration: "NIPT",
     social: "Na ndiqni",
+    colophon: "Shkruar me Mona Sans. Fotografitë nga Unsplash.",
   },
 
   notFound: {
@@ -637,6 +647,12 @@ const sq: Dictionary = {
         body: "Në çdo kohë mund të kërkoni t'i shihni, t'i korrigjoni ose t'i fshini të dhënat tuaja, ose të kundërshtoni mënyrën si i përdorim. Na shkruani në {email}. Mund t'i drejtoheni edhe Komisionerit për të Drejtën e Informimit dhe Mbrojtjen e të Dhënave Personale në Shqipëri, ose Agjencisë për Informim dhe Privatësi në Kosovë.",
       },
     ],
+  },
+
+  innerPages: {
+    railPrev: "Shërbimi i mëparshëm",
+    railNext: "Shërbimi tjetër",
+    privacyToc: "Në këtë faqe",
   },
 
   common: {

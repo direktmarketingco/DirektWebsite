@@ -84,6 +84,8 @@ const en = {
     services: {
       title: "Five services. One team that connects them.",
       sub: "Pick one, or let us run the whole thing. Every service is measured against the same goal: more customers.",
+      indexLabel: "The five services",
+      more: "See everything included",
     },
     market: {
       title: "Your customers are already on their phones.",
@@ -109,6 +111,7 @@ const en = {
         },
       ],
       note: "Ad reach is the audience each platform reports to advertisers. It is not the same as a count of unique people.",
+      newTab: "opens in a new tab",
     },
     process: {
       title: "Starting takes one conversation.",
@@ -169,6 +172,8 @@ const en = {
       sampleLabel: "Example report. Illustrative numbers.",
       month: "September",
       business: "Café in Tirana",
+      sheetTitle: "Monthly report",
+      deltaNote: "Change compared with the previous month.",
       kpis: [
         { label: "Messages received", value: "184", delta: "+23%", good: true },
         { label: "Cost per message", value: "€1.42", delta: "−12%", good: true },
@@ -390,6 +395,7 @@ const en = {
     phone: "Phone",
     hoursTitle: "Working hours",
     hours: "Monday to Friday, 9:00 to 18:00",
+    locationTitle: "Where to find us",
     nextTitle: "What happens next",
     next: [
       "We look at your pages, ads and website.",
@@ -439,6 +445,7 @@ const en = {
     unsure: "Not sure",
     back: "Back",
     progress: "Question {n} of {total}",
+    keysHint: "Or answer with the keys 1, 2 and 3.",
     questions: [
       {
         area: "content",
@@ -528,6 +535,8 @@ const en = {
     result: {
       title: "Your score",
       outOf: "out of 100",
+      areasTitle: "By area",
+      areaScore: "{score} of {max}",
       bands: {
         low: {
           title: "Plenty of room to grow",
@@ -599,6 +608,7 @@ const en = {
     rights: "All rights reserved.",
     registration: "Company registration",
     social: "Follow us",
+    colophon: "Set in Mona Sans. Photography from Unsplash.",
   },
 
   notFound: {
@@ -638,6 +648,12 @@ const en = {
         body: "You can ask to see, correct or delete your data, or object to how we use it, at any time. Write to us at {email}. You can also contact the Information and Data Protection Commissioner in Albania or the Information and Privacy Agency in Kosovo.",
       },
     ],
+  },
+
+  innerPages: {
+    railPrev: "Previous service",
+    railNext: "Next service",
+    privacyToc: "On this page",
   },
 
   common: {

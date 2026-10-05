@@ -1,0 +1,76 @@
+/*
+  About page. Scroll effects are CSS scroll-driven animations; reduced motion and
+  browsers without support get the final, static layout.
+*/
+
+/*
+  Principle titles are sized by their own cell, not the viewport, so the longest
+  Albanian word ("drejtpërdrejta") always fits, from 360px phones to wide screens.
+*/
+.principle {
+  container-type: inline-size;
+}
+
+.principleTitle {
+  font-size: clamp(1.75rem, 10.5cqi, 3.25rem);
+  line-height: 1;
+  font-weight: 720;
+  font-stretch: 104%;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+}
+
+/* Market statement: statement weight, one step down so the long paragraph stays calm. */
+.statement {
+  font-size: clamp(1.5rem, 1.05rem + 1.55vw, 2.6rem);
+  line-height: 1.16;
+  font-weight: 540;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+}
+
+.panorama {
+  position: relative;
+  overflow: clip;
+  border-radius: var(--radius-card);
+  background: var(--c-surface-2);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* The city opens from a centred window to the full width of the page. */
+    .panorama {
+      animation-name: about-open;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+
+    .panoramaImg {
+      animation-name: about-drift;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+@keyframes about-open {
+  from {
+    clip-path: inset(6% 14% 6% 14% round var(--radius-card));
+  }
+  to {
+    clip-path: inset(0 0 0 0 round var(--radius-card));
+  }
+}
+
+@keyframes about-drift {
+  from {
+    transform: translate3d(0, -7%, 0) scale(1.16);
+  }
+  to {
+    transform: translate3d(0, 7%, 0) scale(1.16);
+  }
+}

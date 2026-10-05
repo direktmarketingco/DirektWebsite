@@ -1,0 +1,207 @@
+/*
+  Hero. The orange frame fills the first viewport under the header.
+  --recede (0 to 1) is scrubbed by hero-frame.tsx while the page scrolls on:
+  the frame shrinks a little toward its bottom edge and its corners soften.
+  Without JS, or with reduced motion, it simply stays 0.
+*/
+.root {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--header-h) - var(--frame-gap));
+  min-height: calc(100dvh - var(--header-h) - var(--frame-gap));
+  border-radius: calc(var(--radius-frame) * (1 + var(--recede, 0) * 1.4));
+  scale: calc(1 - var(--recede, 0) * 0.035);
+  transform-origin: 50% 100%;
+}
+
+/* The global focus ring and selection are orange; on orange they would vanish. */
+.root :focus-visible {
+  outline-color: var(--c-on-accent);
+}
+.root ::selection {
+  background: var(--c-on-accent);
+  color: var(--c-accent);
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.25rem;
+  padding-top: clamp(1.5rem, 0.9rem + 2.2vw, 3.25rem);
+  padding-bottom: clamp(1.25rem, 0.8rem + 1.6vw, 2.75rem);
+  translate: 0 calc(var(--recede, 0) * 7%);
+}
+
+/* ---------- Headline ---------- */
+
+.titleWrap {
+  container-type: inline-size;
+}
+
+/*
+  Phones and tablets: the two lines wrap into a balanced stack, sized so the
+  longest single word ("customer.") still fits the column. --fit-narrow and
+  --fit-wide are computed per locale by hero-fit.ts (column width / divisor).
+*/
+.title {
+  position: relative;
+  margin: 0;
+  font-size: min(calc(100cqi / var(--fit-narrow, 5.15)), 8.75rem);
+  line-height: 0.86;
+  font-weight: 800;
+  font-stretch: 118%;
+  letter-spacing: -0.05em;
+}
+
+/* Each line is its own mask; the padding keeps descenders inside it. */
+.line {
+  display: block;
+  overflow-x: visible;
+  overflow-y: clip;
+  padding-block: 0.06em 0.16em;
+  margin-block: -0.06em -0.16em;
+}
+
+.lineInner {
+  display: block;
+  text-wrap: balance;
+}
+
+.glue {
+  white-space: nowrap;
+}
+
+.word {
+  font-weight: var(--wght, 800);
+  font-stretch: calc(var(--wdth, 118) * 1%);
+}
+
+/*
+  Desktop: two lines that never wrap, fitted to the column. The divisor is the
+  widest line at rest (English: the chip plus "next customer.", about 9.05em)
+  plus room for words to swell toward the pointer; lines may run into the
+  page margin (overflow-x stays visible) rather than ever wrap.
+*/
+@media (width >= 1024px) {
+  .title {
+    font-size: min(clamp(3.4rem, 0.6rem + 10vw, 11.5rem), calc(100cqi / var(--fit-wide, 9.3)));
+  }
+  .lineInner {
+    white-space: nowrap;
+  }
+}
+
+/* The photo chip: a pill set inline like a word, centred on the cap height. */
+.chip {
+  position: relative;
+  display: inline-block;
+  width: 1.6em;
+  height: 0.8em;
+  margin-right: 0.13em;
+  vertical-align: -0.045em;
+  border-radius: 999px;
+  overflow: hidden;
+  isolation: isolate;
+  background: color-mix(in oklch, var(--c-on-accent) 14%, transparent);
+}
+
+.chipPhoto {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+}
+
+.chipImg {
+  scale: 1.12;
+}
+
+/* ---------- Bottom row ---------- */
+
+.bottom {
+  position: relative;
+  padding-top: clamp(1.25rem, 0.8rem + 1.3vw, 2.25rem);
+}
+
+/* The straight line: a hairline that draws across the frame. */
+.rule {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  transform-origin: 0 50%;
+}
+
+.whatsapp {
+  font-size: 1.0625rem;
+  white-space: nowrap;
+}
+@media (width >= 768px) {
+  .whatsapp {
+    font-size: 1.125rem;
+  }
+}
+
+/* ---------- Entrance: CSS only, so it never waits for hydration ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .lineInner {
+    animation: hero-rise 1.25s var(--ease-out-expo) 0.05s backwards;
+  }
+  .line + .line .lineInner {
+    animation-delay: 0.15s;
+  }
+  .chip {
+    animation: hero-chip-open 1.15s var(--ease-out-expo) 0.5s backwards;
+  }
+  .chipImg {
+    animation: hero-chip-settle 1.7s var(--ease-out-expo) 0.5s backwards;
+  }
+  .rule {
+    animation: hero-draw 1.5s var(--ease-out-expo) 0.35s backwards;
+  }
+  .fade {
+    animation: hero-fade-up 1s var(--ease-out-expo) 0.6s backwards;
+  }
+  .fadeLate {
+    animation-delay: 0.72s;
+  }
+  .fadeLast {
+    animation-delay: 0.84s;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    transform: translateY(112%);
+  }
+}
+
+@keyframes hero-chip-open {
+  from {
+    clip-path: inset(0 50% round 999px);
+  }
+  to {
+    clip-path: inset(0 0 round 999px);
+  }
+}
+
+@keyframes hero-chip-settle {
+  from {
+    scale: 1.45;
+  }
+}
+
+@keyframes hero-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}

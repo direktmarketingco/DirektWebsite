@@ -1,0 +1,141 @@
+/*
+  Service photo tile, shared by the services index and the "other services" rail.
+
+  - The mask opens as the tile scrolls into view and the photo drifts inside it
+    (CSS scroll-driven animations: no JavaScript, browsers without support and
+    reduced motion simply show the final state).
+  - Hover (fine pointers) and keyboard focus scale the photo inside its mask and
+    draw an underline under the service name.
+*/
+
+.tile {
+  display: block;
+  outline: none;
+}
+
+.mask {
+  position: relative;
+  overflow: clip;
+  border-radius: var(--radius-card);
+  background: var(--c-surface-2);
+  isolation: isolate;
+}
+
+/* Focus ring drawn inside the mask: the scroll-driven clip-path would cut an outline. */
+.mask::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 3px var(--c-accent);
+  opacity: 0;
+  transition: opacity 200ms;
+  pointer-events: none;
+}
+
+.tile:focus-visible .mask::after {
+  opacity: 1;
+}
+
+.zoom {
+  position: absolute;
+  inset: 0;
+  transition: transform 1100ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.name {
+  padding-bottom: 0.06em;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 100% 100%;
+  background-size: 0% 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tile:focus-visible .zoom {
+  transform: scale(1.04);
+}
+
+.tile:focus-visible .name {
+  background-position: 0 100%;
+  background-size: 100% 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover .zoom {
+    transform: scale(1.04);
+  }
+
+  .tile:hover .name {
+    background-position: 0 100%;
+    background-size: 100% 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zoom,
+  .name {
+    transition: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Vertical page: the mask opens from a narrower, lower window. */
+    .unmask {
+      animation-name: tile-unmask;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+
+    /* Vertical page: the photo moves a little slower than the page. */
+    .drift {
+      animation-name: tile-drift;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    /* Horizontal rail: the photo drifts sideways as the rail scrolls. */
+    .driftX {
+      animation-name: tile-drift-x;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view(inline);
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+@keyframes tile-unmask {
+  from {
+    clip-path: inset(16% 7% 0 7% round var(--radius-card));
+  }
+  to {
+    clip-path: inset(0 0 0 0 round var(--radius-card));
+  }
+}
+
+@keyframes tile-drift {
+  from {
+    transform: translate3d(0, -6%, 0) scale(1.14);
+  }
+  to {
+    transform: translate3d(0, 6%, 0) scale(1.14);
+  }
+}
+
+@keyframes tile-drift-x {
+  from {
+    transform: translate3d(6%, 0, 0) scale(1.14);
+  }
+  to {
+    transform: translate3d(-6%, 0, 0) scale(1.14);
+  }
+}

@@ -1,0 +1,153 @@
+/*
+  Sample report: a printed one-pager lying on a second sheet.
+  The top sheet is straight by default (no JS, reduced motion); the client
+  leaf tilts it to about -3deg and lets the scroll straighten it.
+*/
+
+.stack {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Last month's page, peeking out underneath. */
+.under {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-card);
+  background: var(--c-surface);
+  box-shadow:
+    0 1px 2px hsl(var(--shadow-tint) / 0.05),
+    0 12px 28px -16px hsl(var(--shadow-tint) / 0.18);
+  transform: translate(12px, 14px) rotate(2.2deg);
+  transform-origin: 50% 60%;
+}
+
+.sheet {
+  position: relative;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-card);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  padding: 1.25rem 1.25rem 1.5rem;
+  transform-origin: 50% 60%;
+}
+
+@media (min-width: 768px) {
+  .sheet {
+    padding: 2.25rem 2.5rem 2.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .sheet {
+    padding: 2.75rem 3rem 3rem;
+  }
+}
+
+/* Rubber stamp: the sample label, set at an angle so it reads as applied on top. */
+.stamp {
+  max-width: 12.5rem;
+  padding: 0.55rem 1rem 0.5rem;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  color: var(--c-accent-ink);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  transform: rotate(-3deg);
+}
+
+@media (min-width: 768px) {
+  .stamp {
+    max-width: 14rem;
+    padding: 0.6rem 1.15rem 0.55rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    transform: rotate(-4deg);
+  }
+}
+
+.business {
+  font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.5rem);
+  line-height: 1;
+  font-weight: 740;
+  font-stretch: 108%;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* 2 x 2 figures divided by hairlines, like a printed table. */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.kpi {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.25rem 1rem 1.375rem 0;
+}
+
+.kpi:nth-child(2n) {
+  padding-inline: 1rem 0;
+  border-left: 1px solid var(--c-line);
+}
+
+.kpi:nth-child(-n + 2) {
+  border-bottom: 1px solid var(--c-line);
+}
+
+@media (min-width: 768px) {
+  .kpi {
+    padding: 1.75rem 1.75rem 1.875rem 0;
+  }
+
+  .kpi:nth-child(2n) {
+    padding-inline: 1.75rem 0;
+  }
+}
+
+/*
+  Measured at wdth 112 / wght 760, the widest value ("1,42 €") is 2.86em,
+  so 30cqi always fits its column.
+*/
+.value {
+  margin: auto 0 0;
+  padding-top: 1.25rem;
+  font-size: clamp(2rem, 30cqi, 4.5rem);
+  line-height: 0.9;
+  font-weight: 760;
+  font-stretch: 112%;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+.next {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--c-ink);
+}
+
+@media (min-width: 768px) {
+  .next {
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: baseline;
+  }
+}
+
+.nextText {
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem);
+  line-height: 1.35;
+  font-weight: 560;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}

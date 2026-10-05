@@ -1,0 +1,206 @@
+/*
+  Service detail page.
+
+  The hero entrance is pure CSS (keyframes run on first paint, so it never waits
+  for hydration). Scroll effects use CSS scroll-driven animations. Everything
+  falls back to the final, static state for reduced motion or older browsers.
+*/
+
+/* ---------- Hero ---------- */
+
+/* The service name at h1 weight, a step smaller than type-h1 so long Albanian words fit. */
+.title {
+  font-size: clamp(2.5rem, 1.2rem + 4.6vw, 6.25rem);
+}
+
+/* Each word sits in its own mask and rises out of it. */
+.word {
+  display: inline-block;
+  overflow-x: visible;
+  overflow-y: clip;
+  padding-block: 0.06em 0.12em;
+  margin-block: -0.06em -0.12em;
+  vertical-align: top;
+}
+
+.wordInner {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wordInner {
+    animation: detail-rise 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i, 0) * 70ms + 60ms);
+  }
+
+  .fadeUp {
+    animation: detail-fade-up 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: var(--delay, 0.4s);
+  }
+
+  .photoOpen {
+    animation: detail-open 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+  }
+
+  .photoSettle {
+    animation: detail-settle 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+  }
+}
+
+@keyframes detail-rise {
+  from {
+    /* Past the mask's padded bottom edge, so no letter tops show before the rise. */
+    transform: translate3d(0, 130%, 0);
+  }
+}
+
+@keyframes detail-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+}
+
+@keyframes detail-open {
+  from {
+    clip-path: inset(100% 0 0 0 round var(--radius-card));
+  }
+  to {
+    clip-path: inset(0 0 0 0 round var(--radius-card));
+  }
+}
+
+@keyframes detail-settle {
+  from {
+    transform: scale(1.16);
+  }
+}
+
+/* ---------- What is included ---------- */
+
+.deliverable {
+  font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.75rem);
+  line-height: 1.2;
+  font-weight: 560;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+
+/* ---------- Good fit / outcome band ---------- */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* The outcome wipes in from the left, like the "to" side of the manifesto. */
+    .wipe {
+      animation-name: detail-wipe;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 25% cover 50%;
+    }
+
+    /* The arrow travels the last stretch toward the outcome. */
+    .arrowIn {
+      animation-name: detail-arrow-in;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 45%;
+    }
+  }
+}
+
+@keyframes detail-wipe {
+  from {
+    clip-path: inset(-0.2em 100% -0.2em 0);
+  }
+  to {
+    clip-path: inset(-0.2em 0 -0.2em 0);
+  }
+}
+
+@keyframes detail-arrow-in {
+  from {
+    opacity: 0;
+    transform: translate3d(-40%, -40%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ---------- Other services rail ---------- */
+
+/* Shares one named scroll timeline between the rail and its progress line. */
+.railScope {
+  timeline-scope: --services-rail;
+}
+
+/* Full-bleed rail whose first and last items line up with the page container. */
+.rail {
+  --gutter: 20px;
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-inline: var(--gutter);
+  scroll-padding-inline: var(--gutter);
+  scroll-timeline: --services-rail x;
+}
+
+.railItem {
+  flex: 0 0 auto;
+  width: 78vw;
+  max-width: 520px;
+}
+
+@media (width >= 768px) {
+  .rail {
+    --gutter: 32px;
+    gap: 24px;
+  }
+
+  .railItem {
+    width: 42vw;
+  }
+}
+
+@media (width >= 1024px) {
+  .railItem {
+    width: 30vw;
+  }
+}
+
+@media (width >= 1280px) {
+  .rail {
+    --gutter: max(48px, calc((100% - 1600px) / 2 + 48px));
+  }
+}
+
+/* Thin progress line under the rail, driven by the rail's own scroll. */
+.progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .progress {
+    display: block;
+  }
+
+  .progressBar {
+    transform-origin: 0 50%;
+    animation-name: detail-progress;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: --services-rail;
+  }
+}
+
+@keyframes detail-progress {
+  from {
+    transform: scaleX(0.18);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

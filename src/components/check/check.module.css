@@ -1,0 +1,506 @@
+/*
+  Health check.
+  The quiz is an instrument, not a form: one question at poster scale, three
+  answers that never move between questions (so a thumb or a mouse can stay
+  put), a segmented line that shows the three areas, and a ruler on the result.
+*/
+
+.stage {
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---------- Intro ---------- */
+
+.facts {
+  border-bottom: 1px solid var(--c-line);
+}
+
+.fact {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.9rem 1rem;
+  border-top: 1px solid var(--c-line);
+  font-size: clamp(1.375rem, 1.15rem + 0.75vw, 1.875rem);
+  line-height: 1.05;
+  font-weight: 680;
+  font-stretch: 106%;
+  letter-spacing: -0.025em;
+}
+
+/* ---------- Questions ---------- */
+
+.questions {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - var(--header-h) - 1rem);
+  padding-block: 1.25rem 2.5rem;
+}
+
+@media (width >= 768px) {
+  .questions {
+    padding-block: 1.75rem 3.5rem;
+  }
+}
+
+.meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+/* Small rolling masks: the area name and the question swap by rising through them. */
+.rollMask {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.areaName {
+  display: block;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  font-weight: 640;
+  letter-spacing: -0.005em;
+}
+
+.questionMask {
+  position: relative;
+  overflow: hidden;
+  margin-top: clamp(2.25rem, 0.75rem + 7svh, 6.25rem);
+}
+
+/* Padding inside the mask keeps accents and descenders clear of its edges at line-height 0.95. */
+.question {
+  max-width: min(100%, 21ch);
+  padding-block: 0.1em 0.16em;
+  outline: none;
+}
+
+.answersBlock {
+  margin-top: auto;
+  padding-top: 2.5rem;
+}
+
+.answers {
+  display: grid;
+  gap: 0.625rem;
+}
+
+@media (width >= 768px) {
+  .answers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}
+
+.answer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  min-height: 3.875rem;
+  padding-inline: 1.5rem 1.125rem;
+  border: 1px solid color-mix(in oklab, var(--c-ink) 22%, transparent);
+  border-radius: 999px;
+  color: var(--c-ink);
+  font-size: clamp(1.375rem, 1.1rem + 1.1vw, 2.375rem);
+  line-height: 1;
+  font-weight: 680;
+  font-stretch: 108%;
+  letter-spacing: -0.03em;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color 380ms var(--ease),
+    border-color 380ms var(--ease),
+    box-shadow 380ms var(--ease),
+    transform 220ms var(--ease);
+}
+
+@media (width >= 768px) {
+  .answer {
+    min-height: clamp(5.25rem, 2.75rem + 5vw, 8rem);
+    padding-inline: 2rem 1.5rem;
+  }
+}
+
+/* Hover: ink wipes in from the left, the way everything on the site moves forward. */
+.answer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--c-ink);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 520ms var(--ease);
+}
+
+@media (hover: hover) {
+  .answer:hover {
+    color: var(--c-bg);
+    border-color: var(--c-ink);
+  }
+
+  .answer:hover::before {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.answer:active {
+  transform: scale(0.985);
+}
+
+/* The answer given earlier, when the visitor steps back to a question. */
+.answer[aria-pressed="true"] {
+  border-color: var(--c-ink);
+  box-shadow: inset 0 0 0 1px var(--c-ink);
+}
+
+/* Feedback on pick: an orange pass, then it settles. Restarted by remounting. */
+.flash {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--c-accent);
+  pointer-events: none;
+  animation: answer-flash 760ms var(--ease) both;
+}
+
+@keyframes answer-flash {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 1;
+  }
+  38% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    opacity: 0;
+  }
+}
+
+.answerKey {
+  display: none;
+  flex-shrink: 0;
+  place-items: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 620;
+  font-stretch: 100%;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.5;
+}
+
+.keysHint {
+  display: none;
+  font-size: 0.875rem;
+  color: var(--c-muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .answerKey {
+    display: inline-grid;
+  }
+
+  .keysHint {
+    display: block;
+  }
+}
+
+/* ---------- Text buttons (back, retake) ---------- */
+
+.textButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  font-size: 1rem;
+  font-weight: 620;
+  cursor: pointer;
+}
+
+.textLabel {
+  padding-bottom: 2px;
+  background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat;
+  transition: background-size 500ms var(--ease);
+}
+
+.glyph {
+  display: inline-flex;
+  transition: transform 500ms var(--ease);
+}
+
+@media (hover: hover) {
+  .textButton:hover .textLabel {
+    background-position: right bottom;
+    background-size: 0% 1px;
+  }
+
+  .textButton[data-dir="back"]:hover .glyph {
+    transform: translateX(-0.25rem);
+  }
+
+  .textButton[data-dir="again"]:hover .glyph {
+    transform: translate(0.15rem, -0.15rem);
+  }
+}
+
+/* ---------- Qualify ---------- */
+
+.qualify {
+  padding-block: 1.25rem 5rem;
+}
+
+@media (width >= 768px) {
+  .qualify {
+    padding-block: 1.75rem 7rem;
+  }
+}
+
+.fieldset {
+  min-width: 0;
+  padding-block: 1.5rem 2.25rem;
+  border-top: 1px solid var(--c-line);
+}
+
+@media (width >= 768px) {
+  .fieldset {
+    padding-block: 1.75rem 2.75rem;
+  }
+}
+
+/* Floated so the legend behaves like a normal block inside the fieldset. */
+.legend {
+  float: left;
+  width: 100%;
+}
+
+.chips {
+  clear: both;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 1.25rem;
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.chipFace {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0.65rem 1.25rem;
+  border: 1px solid color-mix(in oklab, var(--c-ink) 22%, transparent);
+  border-radius: 999px;
+  font-size: 1.0625rem;
+  line-height: 1.2;
+  font-weight: 560;
+  transition:
+    background-color 320ms var(--ease),
+    color 320ms var(--ease),
+    border-color 320ms var(--ease);
+}
+
+@media (hover: hover) {
+  .chip:hover .chipFace {
+    border-color: var(--c-ink);
+  }
+}
+
+.chip input:checked + .chipFace {
+  background: var(--c-ink);
+  border-color: var(--c-ink);
+  color: var(--c-bg);
+}
+
+.chip input:focus-visible + .chipFace {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Result ---------- */
+
+.result {
+  padding-block: 1.25rem 5rem;
+}
+
+@media (width >= 768px) {
+  .result {
+    padding-block: 1.75rem 7rem;
+  }
+}
+
+.score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1.25rem;
+  row-gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.scoreValue {
+  display: inline-block;
+  font-size: clamp(7.5rem, 2.5rem + 22vw, 20rem);
+  line-height: 0.8;
+  font-weight: 800;
+  font-stretch: 120%;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+.scoreOutOf {
+  font-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+  font-weight: 520;
+  color: var(--c-muted);
+}
+
+/* A printed ruler, 0 to 100. Lit ticks follow the counter; 50 and 80 mark the bands. */
+.ruler {
+  position: relative;
+}
+
+.ticks {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 2.75rem;
+}
+
+@media (width >= 768px) {
+  .ticks {
+    height: 3.5rem;
+  }
+}
+
+.tick {
+  width: 1px;
+  height: 28%;
+  background: var(--c-line);
+  transform-origin: 50% 100%;
+}
+
+.tick[data-major] {
+  height: 52%;
+}
+
+.tick[data-mark] {
+  height: 100%;
+}
+
+.tick[data-on] {
+  background: var(--c-ink);
+}
+
+.tick[data-needle] {
+  width: 3px;
+  height: 135%;
+  margin-inline: -1px;
+}
+
+.scale {
+  position: relative;
+  height: 1.25rem;
+  margin-top: 0.75rem;
+}
+
+.scaleNum {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 0.8125rem;
+  line-height: 1;
+  color: var(--c-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.scaleNum:first-child {
+  transform: none;
+}
+
+.scaleNum:last-child {
+  transform: translateX(-100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rulerAnimate .tick[data-on] {
+    animation: tick-on 560ms var(--ease) both;
+    animation-delay: var(--delay, 0ms);
+  }
+}
+
+@keyframes tick-on {
+  from {
+    background: var(--c-line);
+    transform: scaleY(0.35);
+  }
+}
+
+.areaValue {
+  font-size: clamp(2.75rem, 1.9rem + 3vw, 4.75rem);
+  line-height: 0.9;
+  font-weight: 760;
+  font-stretch: 110%;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.fixNum {
+  font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.75rem);
+  line-height: 0.85;
+  font-weight: 760;
+  font-stretch: 75%;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--c-muted);
+}
+
+.fixText {
+  font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.5rem);
+  line-height: 1.3;
+  font-weight: 560;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .answer,
+  .answer::before,
+  .chipFace,
+  .textLabel,
+  .glyph {
+    transition: none;
+  }
+
+  .flash {
+    animation: answer-fade 520ms linear both;
+  }
+}
+
+@keyframes answer-fade {
+  from {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 0;
+  }
+}

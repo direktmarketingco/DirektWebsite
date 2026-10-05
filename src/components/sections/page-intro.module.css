@@ -1,0 +1,37 @@
+/*
+  Intro photo: opens upward from its baseline while the image settles from a
+  slight zoom. Pure CSS, so it never waits for hydration.
+*/
+
+.photo {
+  animation: intro-photo-open 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+}
+
+.photoImg {
+  animation: intro-photo-settle 1.7s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+}
+
+@keyframes intro-photo-open {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes intro-photo-settle {
+  from {
+    transform: scale(1.16);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo,
+  .photoImg {
+    animation: none;
+  }
+}

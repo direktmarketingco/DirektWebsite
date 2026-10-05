@@ -1,0 +1,66 @@
+/*
+  Process: the canonical sticky stack.
+  Small screens and short desktops: a plain stack with small gaps.
+  Desktop (lg and tall enough to hold a panel): every item is sticky, each one
+  pinned a step lower than the one before, so the edges of the earlier panels
+  stay visible above the newest one like a deck. Scale and shade are added by
+  process-stack.tsx when motion is allowed.
+*/
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (width >= 768px) {
+  .list {
+    gap: 16px;
+  }
+}
+
+/* Long single words (Albanian titles) must never push past a phone screen. */
+.title {
+  overflow-wrap: break-word;
+}
+@media (width < 480px) {
+  .title {
+    font-size: clamp(2.3rem, 1.2rem + 5.6vw, 2.75rem);
+  }
+}
+
+@media (width >= 1024px) and (height >= 640px) {
+  /* The deck's own hold (list padding) already gives the section its bottom air. */
+  .root {
+    padding-bottom: 2rem;
+  }
+
+  .list {
+    display: block;
+    /* The finished deck holds for a moment before the section moves on. */
+    padding-bottom: 12svh;
+  }
+
+  .item {
+    position: sticky;
+    top: calc(1.25rem + var(--i) * 1.375rem);
+  }
+
+  /* Scroll distance in which the current panel is read on its own. */
+  .item + .item {
+    margin-top: 20svh;
+  }
+
+  .depth,
+  .panel {
+    transform-origin: 50% 0%;
+  }
+
+  /* Same height for every panel: the lowest one still ends inside the viewport. */
+  .panel {
+    height: min(calc(100svh - 1.25rem - 2 * 1.375rem - 1.5rem), 60rem);
+  }
+}
