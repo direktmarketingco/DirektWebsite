@@ -74,13 +74,15 @@ Light only. Dark mode is removed: the brand is white and red. Red is the color o
 | `line` | `#E6E2E2` | Hairlines, card borders, dividers. |
 | `ink` | `#000000` | Headlines and body text. True black, like the apps. |
 | `muted` | `#6A6464` | Secondary text, captions, timestamps, sources. 5.8:1 on white. |
-| `red` (accent) | `#D7191F` | Primary buttons, story rings, active tab, unread dots, links, focus ring, the single red band. 5.2:1 on white. |
-| `red-press` | `#B5141A` | Pressed/hover state of red buttons; red text at small sizes. |
+| `red` (accent) | `#E4002B` | Logo red. Primary buttons, story rings, active tab, links, focus ring, the single red band. 4.85:1 on white. |
+| `red-press` (accent-ink) | `#A80020` | The deep end of the logo gradient. Pressed/hover state of red buttons; red text at small sizes (7.8:1). |
+| `hero` | `#F9F9F9` | Hero background, matching the logo video so they meet without an edge. |
 | `on-red` | `#FFFFFF` | Text on red. |
 | `success` | `#1E8A4C` | Positive deltas in the sample report only. |
 
-`red` is a placeholder until the real logo file arrives: the logo's exact red replaces it in one
-place (`globals.css`), and contrast is re-checked.
+The logo (traced from the client's reveal video) lives in `public/brand`: `direkt-logo.svg` (D mark
+with a #E4002B to #A80020 gradient, wordmark #121316) and `direkt-mark.svg`. The mark is the
+"profile picture" on posts, polls, chat bubbles and the story header (`Avatar`).
 
 **Red budget:** red covers at most about 10% of any screen. Exceptions: the final CTA band (one
 per page) and the hero only if the logo animation itself is red. Never red body text.
@@ -181,8 +183,14 @@ Proof sits next to the doubt it answers. If a section cannot name its job and qu
   viewfinder screen showing a product, softboxes and backdrops. Sources with free commercial
   licences: Pexels, Pixabay, Mixkit, Coverr. Record source URL and licence in
   `src/content/videos.ts`.
-- **Photos:** existing Unsplash stills stay until replaced, but any photo showing people is
-  replaced by a product or workspace shot over time. Media always in `--radius-md` frames.
+- **Mockups:** Direkt-branded mockups rendered from code (phones with Direkt posts, ad, business
+  profile and editor; business cards; a 3D box; a monthly report; the site on a laptop) live in
+  `public/mockups` and are the default visual of every service page, the hero frames 2 and 3, the
+  feed and the blog. A stock clip, when added, replaces the mockup in the same slot.
+  Generator: render HTML with headless Chrome, save WebP at 1200x1500 (4:5) or 1920x1080.
+- **Photos:** only no-people Unsplash photos remain (studio band, About). Media always in
+  `--radius-md` frames.
+- **Full plan per page:** `docs/SEO-AND-VIDEO-PLAN.md`.
 - No AI-generated images, no 3D blobs, no stock smiles.
 
 ## 11. Pages and their structure

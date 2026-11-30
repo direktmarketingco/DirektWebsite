@@ -13,6 +13,7 @@ const sq: Dictionary = {
       check: "Vlerësim falas i marketingut tuaj",
       about: "Rreth agjencisë Direkt Marketing",
       contact: "Kontakt dhe analizë falas",
+      blog: "Blog për marketing dixhital",
     },
     siteTitle: "Direkt Marketing | Agjenci marketingu dixhital për Shqipërinë dhe Kosovën",
     titleTemplate: "%s | Direkt Marketing",
@@ -29,6 +30,7 @@ const sq: Dictionary = {
     check: "Health check",
     about: "About",
     contact: "Contact",
+    blog: "Blog",
     menu: "Menyja",
     close: "Mbyll",
     skip: "Kalo te përmbajtja",
@@ -50,6 +52,7 @@ const sq: Dictionary = {
 
   home: {
     hero: {
+      kicker: "Agjenci marketingu dixhital në Shqipëri dhe Kosovë",
       title: "Direkt te klienti juaj i radhës.",
       titleLead: "Direkt te klienti",
       titleTail: "juaj i radhës.",
@@ -57,7 +60,7 @@ const sq: Dictionary = {
       sub: "Rrjete sociale, reklama, foto e video dhe website për bizneset në Shqipëri dhe Kosovë. Një ekip, numra të qartë çdo muaj.",
       story: {
         name: "direkt",
-        segments: ["Animacioni i logos", "Nga kutia te kamera", "Gati për publikim"],
+        segments: ["Marketing dixhital", "Nga kutia te kamera", "Gati për publikim"],
         pause: "Ndalo videon",
         play: "Luaj videon",
         segment: "Pjesa {n} nga {total}",
@@ -281,7 +284,7 @@ const sq: Dictionary = {
         name: "Marketing dixhital",
         story: "Marketing dixhital",
         short: "Një strategji e vetme për rrjetet sociale, reklamat, Google dhe website-in, me një qëllim që matet.",
-        seoTitle: "Marketing dixhital për biznese në Shqipëri dhe Kosovë",
+        seoTitle: "Agjenci marketingu dixhital në Shqipëri dhe Kosovë",
         seoDescription:
           "Strategji marketingu dixhital për biznese të vogla dhe të mesme: rrjete sociale, reklama në Meta dhe Google, SEO dhe raport mujor me numra të qartë.",
         problem:
@@ -321,7 +324,7 @@ const sq: Dictionary = {
         short: "Plan, përmbajtje dhe komunikim me ndjekësit në Instagram, Facebook dhe TikTok.",
         seoTitle: "Menaxhim i rrjeteve sociale: Instagram, Facebook, TikTok",
         seoDescription:
-          "Menaxhojmë Instagramin, Facebookun dhe TikTokun e biznesit tuaj: plan mujor, postime, video të shkurtra, përgjigje ndaj mesazheve dhe raport mujor.",
+          "Menaxhim i mediave sociale për biznesin tuaj: Instagram, Facebook dhe TikTok me plan mujor, postime, video të shkurtra, përgjigje ndaj mesazheve dhe raport.",
         problem:
           "Postojmë kur kemi kohë, ndjekësit nuk rriten dhe mesazhet mbeten pa përgjigje.",
         intro:
@@ -340,6 +343,10 @@ const sq: Dictionary = {
           "Një faqe që duket aktive dhe e besueshme, dhe një rrjedhë e rregullt mesazhesh nga njerëz afër jush.",
         faq: [
           {
+            q: "Sa kushton menaxhimi i rrjeteve sociale?",
+            a: "Varet nga numri i platformave dhe sasia e përmbajtjes. Paketat mujore e shkruajnë qartë çfarë përfshihet, dhe çmimin jua dërgojmë me shkrim pas analizës falas.",
+          },
+          {
             q: "Sa postime bëni në muaj?",
             a: "Varet nga paketa. Numri i postimeve, videove dhe stories shkruhet qartë në çdo paketë, dhe planin e miratoni ju para se të publikohet.",
           },
@@ -357,7 +364,7 @@ const sq: Dictionary = {
         name: "Reklama me pagesë",
         story: "Reklama",
         short: "Fushata në Meta, Google dhe TikTok me një qëllim, buxhet të caktuar dhe matje të vërtetë.",
-        seoTitle: "Reklama në Facebook, Instagram, Google dhe TikTok",
+        seoTitle: "Reklama në Facebook, Instagram dhe Google (sponsorizime)",
         seoDescription:
           "Fushata reklamash në Meta, Google dhe TikTok për bizneset në Shqipëri dhe Kosovë, me qëllim të qartë, matje të saktë dhe raport për koston e çdo rezultati.",
         problem:
@@ -433,7 +440,7 @@ const sq: Dictionary = {
         name: "Prodhim foto dhe video",
         story: "Foto dhe video",
         short: "Ditë xhirimi foto dhe video në biznesin tuaj, të përpunuara për çdo kanal.",
-        seoTitle: "Prodhim foto dhe video për rrjete sociale dhe reklama",
+        seoTitle: "Foto produktesh dhe video për rrjete sociale",
         seoDescription:
           "Foto dhe video për biznesin tuaj: xhirime në vend, foto produktesh, Reels dhe TikTok të montuara me titra, gati për rrjetet sociale dhe reklamat.",
         problem:
@@ -470,9 +477,9 @@ const sq: Dictionary = {
         name: "Web design dhe website",
         story: "Web design",
         short: "Website dhe landing page të shpejta, të ndërtuara për t'i kthyer vizitat në kërkesa.",
-        seoTitle: "Web design dhe website për biznese në Shqipëri",
+        seoTitle: "Krijim faqe interneti dhe web design në Shqipëri",
         seoDescription:
-          "Dizajnojmë dhe ndërtojmë website dhe landing page të shpejta, dygjuhëshe, të përshtatura për telefonin dhe Google, që sjellin telefonata dhe mesazhe.",
+          "Krijim faqe interneti dhe landing page: të shpejta, dygjuhëshe, të përshtatura për telefonin dhe Google, që sjellin telefonata dhe mesazhe.",
         problem:
           "Website-i ynë është i vjetër, hapet ngadalë në telefon dhe askush nuk na kontakton prej tij.",
         intro:
@@ -491,6 +498,10 @@ const sq: Dictionary = {
           "Një website që u përgjigjet pyetjeve shpejt dhe i kthen vizitorët në telefonata, mesazhe dhe rezervime.",
         faq: [
           {
+            q: "Sa kushton një faqe interneti?",
+            a: "Varet nga numri i faqeve, gjuhët dhe funksionet, si rezervimet ose dyqani online. Pas një bisede të shkurtër ju dërgojmë një ofertë me shkrim me çmim fiks, para se të fillojmë.",
+          },
+          {
             q: "Sa kohë duhet për të ndërtuar një website?",
             a: "Varet nga numri i faqeve dhe nga përmbajtja. Një landing page është gati më shpejt se një website me shumë faqe. Afatin e saktë e shkruajmë në ofertë para se të fillojmë.",
           },
@@ -508,7 +519,7 @@ const sq: Dictionary = {
         name: "Branding dhe identitet vizual",
         story: "Branding",
         short: "Logo, ngjyra, shkrime dhe shabllone që ju bëjnë të njohshëm kudo.",
-        seoTitle: "Branding, logo dhe identitet vizual për biznese",
+        seoTitle: "Krijim logo, branding dhe identitet vizual",
         seoDescription:
           "Krijojmë logo, ngjyra, shkrime dhe shabllone për rrjete sociale, menu dhe paketim, që biznesi juaj të njihet menjëherë kudo ku shfaqet.",
         problem:
@@ -546,7 +557,7 @@ const sq: Dictionary = {
         name: "SEO dhe Google Business",
         story: "SEO dhe Google",
         short: "Që biznesi juaj të gjendet në Google dhe në Maps kur dikush afër jush kërkon atë që ofroni.",
-        seoTitle: "SEO dhe Google Business Profile për biznese lokale",
+        seoTitle: "SEO lokale dhe Google My Business për biznese",
         seoDescription:
           "SEO lokal në Shqipëri dhe Kosovë: profil në Google Maps, vlerësime, website i shpejtë dhe artikuj që ju nxjerrin në kërkimet e klientëve tuaj.",
         problem: "Kur kërkojmë veten në Google, dalin konkurrentët para nesh.",
@@ -658,6 +669,8 @@ const sq: Dictionary = {
     marketTitle: "Për Shqipërinë dhe Kosovën",
     marketBody:
       "E dimë si kërkojnë, shfletojnë dhe vendosin njerëzit këtu: WhatsApp para email-it, Instagram para website-it dhe rekomandimi i një shoku para çdo reklame. Puna jonë nis prej këtej.",
+    facts: { services: "shërbime", languages: "gjuhë", countries: "vende" },
+    servicesTitle: "Çfarë bëjmë",
     teamTitle: "Ekipi",
   },
 
@@ -845,6 +858,17 @@ const sq: Dictionary = {
         "Përshëndetje Direkt! Bëra vlerësimin e marketingut dhe mora {score}/100. Do të doja analizën falas.",
     },
     privacyNote: "Përgjigjet mbeten në shfletuesin tuaj, përveç nëse na i dërgoni.",
+  },
+
+  blog: {
+    title: "Blog: marketing dixhital në praktikë",
+    sub: "Udhëzime të shkurtra për bizneset në Shqipëri dhe Kosovë: reklama, rrjete sociale, Google dhe website.",
+    read: "{n} min lexim",
+    published: "Publikuar më",
+    relatedTitle: "Doni ta bëjmë ne për ju?",
+    relatedCta: "Shiko shërbimin",
+    more: "Lexo artikullin",
+    others: "Artikuj të tjerë",
   },
 
   faq: [

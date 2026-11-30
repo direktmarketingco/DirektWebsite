@@ -35,16 +35,26 @@ export const videoKeys = [
   "formatCarousel",
   "formatAd",
   "studio",
+  "svcDigitalMarketing",
+  "svcSocialMedia",
+  "svcPaidAds",
+  "svcProductMarketing",
+  "svcContentVideo",
+  "svcWebDesign",
+  "svcBranding",
+  "svcSeo",
 ] as const;
 
 export type VideoKey = (typeof videoKeys)[number];
 
 export const videos: Record<VideoKey, SiteVideo> = {
-  // TODO(client): the Direkt logo animation (16:9 and 9:16).
+  // The client's logo reveal (5 s, 1920x1080, light grey background #f9f9f9).
   heroLogo: {
-    mp4: null,
-    description: { sq: "Animacioni i logos Direkt.", en: "The Direkt logo animation." },
-    brief: "Client's logo animation, 16:9 + 9:16 export, 6-8 s, loopable.",
+    mp4: "/videos/direkt-logo-reveal.mp4",
+    poster: "/videos/direkt-logo-reveal.jpg",
+    description: { sq: "Animacioni i logos Direkt Marketing.", en: "The Direkt Marketing logo animation." },
+    brief: "Client's logo reveal. Plays once per story segment and holds on the full logo.",
+    source: { url: "client", licence: "Owned by Direkt Marketing" },
   },
   heroUnboxing: {
     mp4: null,
@@ -53,7 +63,7 @@ export const videos: Record<VideoKey, SiteVideo> = {
       en: "An open box of marketing material, filmed close up under studio light.",
     },
     brief: "No people. Slow push-in on an opened shipping box with printed material inside, studio light.",
-    fallback: "stillBox",
+    fallback: "heroBox",
   },
   heroCamera: {
     mp4: null,
@@ -62,7 +72,7 @@ export const videos: Record<VideoKey, SiteVideo> = {
       en: "A camera on a tripod films a product on a table.",
     },
     brief: "No people. Camera on a tripod recording a product on a table, viewfinder visible, shallow depth of field.",
-    fallback: "stillCameras",
+    fallback: "heroPhones",
   },
   formatReel: {
     mp4: null,
@@ -71,7 +81,7 @@ export const videos: Record<VideoKey, SiteVideo> = {
       en: "A phone on a gimbal films a product.",
     },
     brief: "No people. Phone on a gimbal or small tripod recording a product, vertical 4:5 crop.",
-    fallback: "stillSet",
+    fallback: "mockContent",
   },
   formatCarousel: {
     mp4: null,
@@ -80,7 +90,7 @@ export const videos: Record<VideoKey, SiteVideo> = {
       en: "Printed flyers and business cards in natural light.",
     },
     brief: "No people. Printed flyers, business cards and brochures on a table, slow pan, natural light.",
-    fallback: "stillCards",
+    fallback: "mockCarousel",
   },
   formatAd: {
     mp4: null,
@@ -89,7 +99,7 @@ export const videos: Record<VideoKey, SiteVideo> = {
       en: "A ring light switches on in an empty studio.",
     },
     brief: "No people. Ring light or softbox switching on in an empty studio, 4:5 crop.",
-    fallback: "stillProduct",
+    fallback: "mockAds",
   },
   studio: {
     mp4: null,
@@ -99,5 +109,61 @@ export const videos: Record<VideoKey, SiteVideo> = {
     },
     brief: "No people. Wide, slow dolly past a camera, softboxes and products on a set. 16:9, 8-10 s.",
     fallback: "studio",
+  },
+  // Service page header (digital-marketing). Until the clip exists, its mockup shows.
+  svcDigitalMarketing: {
+    mp4: null,
+    description: { sq: "Një panel analitike në ekran.", en: "An analytics dashboard on a screen." },
+    brief: "Analytics dashboard on a monitor, slow push-in, no people.",
+    fallback: "mockReport",
+  },
+  // Service page header (social-media). Until the clip exists, its mockup shows.
+  svcSocialMedia: {
+    mp4: null,
+    description: { sq: "Një telefon mbi tavolinë që merr njoftime.", en: "A phone on a desk receiving notifications." },
+    brief: "Phone on a stand scrolling a social feed by itself (screen recording composited) or a phone lighting up with notifications on a desk. No hands.",
+    fallback: "mockSocial",
+  },
+  // Service page header (paid-ads). Until the clip exists, its mockup shows.
+  svcPaidAds: {
+    mp4: null,
+    description: { sq: "Një laptop me panelin e reklamave.", en: "A laptop showing an ads dashboard." },
+    brief: "Laptop on a desk with an ads dashboard and rising chart, slow slide. No people.",
+    fallback: "mockAds",
+  },
+  // Service page header (product-marketing). Until the clip exists, its mockup shows.
+  svcProductMarketing: {
+    mp4: null,
+    description: { sq: "Një produkt që rrotullohet nën dritat e studios.", en: "A product turning under studio lights." },
+    brief: "A product rotating on a turntable in a light box, studio light. No hands.",
+    fallback: "mockProduct",
+  },
+  // Service page header (content-video). Until the clip exists, its mockup shows.
+  svcContentVideo: {
+    mp4: null,
+    description: { sq: "Një kamerë mbi trekëmbësh që regjistron.", en: "A camera on a tripod recording." },
+    brief: "Close-up of a camera lens focusing / DSLR on a tripod recording. No people.",
+    fallback: "mockContent",
+  },
+  // Service page header (web-design). Until the clip exists, its mockup shows.
+  svcWebDesign: {
+    mp4: null,
+    description: { sq: "Një website në laptop dhe telefon.", en: "A website on a laptop and a phone." },
+    brief: "A website scrolling on a laptop and a phone side by side on a desk. No hands.",
+    fallback: "mockWeb",
+  },
+  // Service page header (branding). Until the clip exists, its mockup shows.
+  svcBranding: {
+    mp4: null,
+    description: { sq: "Kartëvizita që printohen.", en: "Business cards being printed." },
+    brief: "Printing press or business cards coming off a printer; paper and colour swatches. No people.",
+    fallback: "mockBranding",
+  },
+  // Service page header (seo). Until the clip exists, its mockup shows.
+  svcSeo: {
+    mp4: null,
+    description: { sq: "Një hartë me një shenjë vendndodhjeje në ekran.", en: "A map with a location pin on a screen." },
+    brief: "A phone or screen showing a map with a location pin dropping. No hands.",
+    fallback: "mockSeo",
   },
 };

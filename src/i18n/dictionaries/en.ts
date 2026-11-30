@@ -14,6 +14,7 @@ const en = {
       check: "Free marketing health check",
       about: "About the Direkt Marketing agency",
       contact: "Contact and free audit",
+      blog: "Digital marketing blog",
     },
     siteTitle: "Direkt Marketing | Digital marketing agency for Albania and Kosovo",
     titleTemplate: "%s | Direkt Marketing",
@@ -29,6 +30,7 @@ const en = {
     check: "Health check",
     about: "About",
     contact: "Contact",
+    blog: "Blog",
     menu: "Menu",
     close: "Close",
     skip: "Skip to content",
@@ -50,6 +52,7 @@ const en = {
 
   home: {
     hero: {
+      kicker: "Digital marketing agency in Albania and Kosovo",
       title: "Straight to your next customer.",
       titleLead: "Straight to your",
       titleTail: "next customer.",
@@ -57,7 +60,7 @@ const en = {
       sub: "Social media, ads, content and websites for businesses in Albania and Kosovo. One team, clear numbers every month.",
       story: {
         name: "direkt",
-        segments: ["Logo animation", "From the box to the camera", "Ready to post"],
+        segments: ["Digital marketing", "From the box to the camera", "Ready to post"],
         pause: "Pause video",
         play: "Play video",
         segment: "Part {n} of {total}",
@@ -281,7 +284,7 @@ const en = {
         name: "Digital marketing",
         story: "Digital marketing",
         short: "One strategy for social media, ads, Google and your website, with a goal you can measure.",
-        seoTitle: "Digital marketing for businesses in Albania and Kosovo",
+        seoTitle: "Digital marketing agency in Albania and Kosovo",
         seoDescription:
           "Digital marketing strategy for small and mid-size businesses: social media, Meta and Google ads, SEO and a monthly report with clear numbers.",
         problem:
@@ -339,6 +342,10 @@ const en = {
         outcome:
           "A page that looks active and trustworthy, and a steady flow of messages from people nearby.",
         faq: [
+          {
+            q: "How much does social media management cost?",
+            a: "It depends on the number of platforms and the amount of content. The monthly packages spell out what is included, and we send you the price in writing after the free audit.",
+          },
           {
             q: "How many posts do you publish a month?",
             a: "It depends on the package. The number of posts, videos and stories is written down in every package, and you approve the plan before anything goes live.",
@@ -470,7 +477,7 @@ const en = {
         name: "Web design and websites",
         story: "Web design",
         short: "Fast websites and landing pages built to turn visits into enquiries.",
-        seoTitle: "Web design and websites for businesses in Albania",
+        seoTitle: "Website design and development in Albania",
         seoDescription:
           "We design and build fast, bilingual websites and landing pages made for phones and Google, that bring in calls and messages.",
         problem:
@@ -490,6 +497,10 @@ const en = {
         outcome:
           "A site that answers questions quickly and turns visitors into calls, messages and bookings.",
         faq: [
+          {
+            q: "How much does a website cost?",
+            a: "It depends on the number of pages, languages and features such as bookings or an online shop. After a short conversation we send you a written quote with a fixed price, before we start.",
+          },
           {
             q: "How long does a website take?",
             a: "It depends on the number of pages and the content. A landing page is ready sooner than a multi-page site. We write the exact timeline in the quote before we start.",
@@ -546,7 +557,7 @@ const en = {
         name: "SEO and Google Business",
         story: "SEO and Google",
         short: "So your business is found on Google and Maps when someone nearby searches for what you offer.",
-        seoTitle: "SEO and Google Business Profile for local businesses",
+        seoTitle: "Local SEO and Google Business Profile for businesses",
         seoDescription:
           "Local SEO in Albania and Kosovo: your Google Maps profile, reviews, a fast website and articles that put you in front of customers when they search.",
         problem: "When we search for ourselves on Google, our competitors show up first.",
@@ -658,6 +669,8 @@ const en = {
     marketTitle: "Made for Albania and Kosovo",
     marketBody:
       "We know how people here search, scroll and decide: WhatsApp before email, Instagram before websites, and a friend's recommendation before any ad. Our work starts from there.",
+    facts: { services: "services", languages: "languages", countries: "countries" },
+    servicesTitle: "What we do",
     teamTitle: "The team",
   },
 
@@ -845,6 +858,17 @@ const en = {
         "Hello Direkt! I took the marketing health check and scored {score}/100. I would like the free audit.",
     },
     privacyNote: "Your answers stay in your browser unless you send them to us.",
+  },
+
+  blog: {
+    title: "Blog: digital marketing in practice",
+    sub: "Short guides for businesses in Albania and Kosovo: ads, social media, Google and websites.",
+    read: "{n} min read",
+    published: "Published",
+    relatedTitle: "Want us to do it for you?",
+    relatedCta: "See the service",
+    more: "Read the article",
+    others: "More articles",
   },
 
   faq: [

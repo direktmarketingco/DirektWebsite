@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { locales, localeTags } from "@/i18n/config";
 import { serviceSlugs } from "@/content/services";
+import { posts } from "@/content/blog";
 import { paths } from "@/lib/routes";
 import { absoluteUrl } from "@/content/site";
 
@@ -12,6 +13,8 @@ const pages: { path: string; priority: number }[] = [
   { path: paths.check, priority: 0.7 },
   { path: paths.about, priority: 0.6 },
   { path: paths.contact, priority: 0.8 },
+  { path: paths.blog, priority: 0.7 },
+  ...posts.map((post) => ({ path: paths.post(post.slug), priority: 0.6 })),
   { path: paths.privacy, priority: 0.2 },
 ];
 

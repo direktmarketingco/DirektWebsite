@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 import { defaultLocale, hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -6,25 +8,17 @@ export const alt = "Direkt Marketing";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-/** Fetch a static Mona Sans instance for the OG card; fall back to the default font. */
-async function loadFont(text: string) {
-  try {
-    const css = await fetch(
-      `https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@125,800&text=${encodeURIComponent(text)}`,
-    ).then((response) => response.text());
-    const url = css.match(/src: url\((.+?)\) format\('(?:opentype|truetype)'\)/)?.[1];
-    if (!url) return null;
-    return await fetch(url).then((response) => response.arrayBuffer());
-  } catch {
-    return null;
-  }
+async function loadLogo() {
+  const svg = await readFile(path.join(process.cwd(), "public/brand/direkt-logo.svg"), "utf8");
+  return `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
 }
 
+/** Social preview: the real logo on white, the tagline, and a red bar like the closing band. */
 export default async function OpenGraphImage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   const dict = await getDictionary(hasLocale(lang) ? lang : defaultLocale);
-  const tagline = dict.meta.ogTagline;
-  const font = await loadFont(`${tagline}direkt`);
+  // The card uses the default font: ImageResponse cannot read the site's woff2 file.
+  const logo = await loadLogo();
 
   return new ImageResponse(
     (
@@ -35,47 +29,18 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ lan
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#f7f5f2",
-          padding: 28,
+          background: "#ffffff",
+          padding: "64px 72px 0",
+          color: "#000000",
         }}
       >
-        <div
-          style={{
-            flex: 1,
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "space-between",
-            background: "#d41a1f",
-            borderRadius: 36,
-            padding: "56px 64px",
-            color: "#fbfaf8",
-            fontFamily: font ? "Mona Sans" : undefined,
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-            <svg width="56" height="56" viewBox="0 0 32 32">
-              <rect width="32" height="32" rx="9" fill="#fbfaf8" />
-              <path d="M11.3 9.25h11.5v11.5h-3.2v-6.1l-8.1 8.1-2.3-2.3 8.1-8.1h-6z" fill="#d41a1f" />
-            </svg>
-            <div style={{ fontSize: 44, fontWeight: 800, letterSpacing: "-0.04em" }}>direkt</div>
-          </div>
-          <div
-            style={{
-              fontSize: 92,
-              lineHeight: 0.92,
-              fontWeight: 800,
-              letterSpacing: "-0.045em",
-              maxWidth: 980,
-            }}
-          >
-            {tagline}
-          </div>
+        <img src={logo} width={393} height={120} alt="" />
+        <div style={{ fontSize: 76, lineHeight: 0.98, fontWeight: 800, letterSpacing: "-0.04em", maxWidth: 1000 }}>
+          {dict.meta.ogTagline}
         </div>
+        <div style={{ display: "flex", height: 28, margin: "0 -72px", background: "#e4002b" }} />
       </div>
     ),
-    {
-      ...size,
-      fonts: font ? [{ name: "Mona Sans", data: font, weight: 800, style: "normal" }] : undefined,
-    },
+    size,
   );
 }

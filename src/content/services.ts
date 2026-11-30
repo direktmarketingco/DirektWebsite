@@ -1,4 +1,5 @@
 import type { ImageKey } from "./images";
+import type { VideoKey } from "./videos";
 
 export const serviceSlugs = [
   "digital-marketing",
@@ -18,20 +19,19 @@ export function isServiceSlug(value: string): value is ServiceSlug {
 }
 
 /**
- * Visual settings per service. Text lives in the dictionaries.
- * TODO(client): the three newer services reuse existing photos until their own
- * product-only photos or videos are chosen.
+ * Visual settings per service: each has its own Direkt-branded mockup
+ * (public/mockups, rendered from code). Text lives in the dictionaries.
  */
-export const serviceVisuals: Record<ServiceSlug, { image: ImageKey }> = {
-  "digital-marketing": { image: "serviceAds" },
-  "social-media": { image: "serviceSocial" },
-  "paid-ads": { image: "serviceAds" },
-  "product-marketing": { image: "hero" },
-  "content-video": { image: "serviceContent" },
-  "web-design": { image: "serviceWeb" },
-  branding: { image: "serviceBranding" },
-  seo: { image: "serviceWeb" },
-};
+export const serviceVisuals: Record<ServiceSlug, { image: ImageKey; video: VideoKey }> = {
+  "digital-marketing": { image: "mockReport", video: "svcDigitalMarketing" },
+  "social-media": { image: "mockSocial", video: "svcSocialMedia" },
+  "paid-ads": { image: "mockAds", video: "svcPaidAds" },
+  "product-marketing": { image: "mockProduct", video: "svcProductMarketing" },
+  "content-video": { image: "mockContent", video: "svcContentVideo" },
+  "web-design": { image: "mockWeb", video: "svcWebDesign" },
+  branding: { image: "mockBranding", video: "svcBranding" },
+  seo: { image: "mockSeo", video: "svcSeo" },
+}
 
 export const packageIds = ["start", "growth", "full"] as const;
 export type PackageId = (typeof packageIds)[number];

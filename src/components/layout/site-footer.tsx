@@ -4,7 +4,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { localePath, paths } from "@/lib/routes";
 import { serviceSlugs } from "@/content/services";
 import { site, viberLink, whatsappLink } from "@/content/site";
-import { LogoMark } from "@/components/ui/logo";
+import { Logo } from "@/components/ui/logo";
 
 const linkClass = "w-fit text-ink/75 transition-colors duration-200 hover:text-ink";
 const titleClass = "type-label text-muted";
@@ -18,7 +18,7 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
       <div className="page-x pt-16 pb-8 md:pt-24">
         <div className="grid gap-12 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-4">
-            <LogoMark className="size-11" />
+            <Logo className="h-12 w-auto" />
             <p className="type-h3 mt-5 max-w-[22ch]">{dict.footer.tagline}</p>
           </div>
 
@@ -43,6 +43,7 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
                 { href: paths.packages, label: dict.nav.packages },
                 { href: paths.check, label: dict.nav.check },
                 { href: paths.about, label: dict.nav.about },
+                { href: paths.blog, label: dict.nav.blog },
                 { href: paths.contact, label: dict.nav.contact },
                 { href: paths.privacy, label: dict.footer.privacy },
               ].map((link) => (

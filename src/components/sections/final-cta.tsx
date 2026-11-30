@@ -3,6 +3,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { localePath, paths } from "@/lib/routes";
 import { site, viberLink, whatsappLink } from "@/content/site";
 import { LeadForm } from "@/components/forms/lead-form";
+import { Avatar } from "@/components/ui/logo";
 
 /**
  * The red band that closes every page: the free audit form as a direct
@@ -60,7 +61,7 @@ export function FinalCta({
         <div className="col-span-12 lg:col-span-5 lg:col-start-8">
           <div className="rounded-[var(--radius-md)] bg-bg p-5 text-ink shadow-float sm:p-7">
             <p className="flex items-center gap-2.5 border-b border-line pb-4 text-[0.875rem]">
-              <span aria-hidden="true" className="block size-8 rounded-full bg-accent" />
+              <Avatar className="size-9" />
               <strong className="font-[650]">{t.chatName}</strong>
               <span className="text-muted">{t.chatStatus}</span>
             </p>

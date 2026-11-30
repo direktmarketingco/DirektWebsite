@@ -4,6 +4,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { localePath, paths } from "@/lib/routes";
 import { format } from "@/lib/format";
 import { TextLink } from "@/components/ui/button";
+import { Avatar } from "@/components/ui/logo";
 
 const answers = ["yes", "no", "unsure"] as const;
 
@@ -32,7 +33,7 @@ export function CheckTeaser({ locale, dict }: { locale: Locale; dict: Dictionary
         <div className="mt-10 grid grid-cols-12 gap-x-6 gap-y-6 rounded-[var(--radius-md)] border border-line p-5 md:mt-14 md:p-8">
           <div className="col-span-12 lg:col-span-6">
             <p className="flex items-center gap-2.5 text-[0.875rem]">
-              <span aria-hidden="true" className="block size-7 rounded-full bg-accent" />
+              <Avatar className="size-8" />
               <strong className="font-[650]">direkt</strong>
               <span className="type-num text-muted">{format(check.progress, { n: 1, total })}</span>
             </p>

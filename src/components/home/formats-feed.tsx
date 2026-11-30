@@ -2,6 +2,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { VideoKey } from "@/content/videos";
 import { VideoSlot } from "@/components/ui/video-slot";
+import { Avatar } from "@/components/ui/logo";
 
 const media: VideoKey[] = ["formatReel", "formatCarousel", "formatAd"];
 /** Staggered tops: a feed, not a card grid. */
@@ -30,7 +31,7 @@ export function FormatsFeed({ locale, dict }: { locale: Locale; dict: Dictionary
               <article className="overflow-hidden rounded-[var(--radius-md)] border border-line bg-bg">
                 <header className="flex items-center justify-between gap-3 px-4 py-3">
                   <p className="flex items-center gap-2.5 text-[0.875rem]">
-                    <span aria-hidden="true" className="block size-7 rounded-full bg-accent" />
+                    <Avatar className="size-8" />
                     <strong className="font-[650]">direkt</strong>
                     <span className="text-muted">{item.kind}</span>
                   </p>

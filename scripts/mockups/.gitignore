@@ -1,0 +1,6 @@
+*.html
+*.png
+!site-shot.png
+mona.woff2
+*.svg
+out/

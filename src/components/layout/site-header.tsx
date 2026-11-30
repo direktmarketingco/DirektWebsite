@@ -19,6 +19,7 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
     { href: localePath(locale, paths.packages), label: dict.nav.packages },
     { href: localePath(locale, paths.check), label: dict.nav.check },
     { href: localePath(locale, paths.about), label: dict.nav.about },
+    { href: localePath(locale, paths.blog), label: dict.nav.blog },
     { href: localePath(locale, paths.contact), label: dict.nav.contact },
   ];
   const audit = localePath(locale, paths.contact);
@@ -38,7 +39,7 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
             aria-label={dict.nav.home}
             className="mr-auto shrink-0 rounded-md lg:mr-0"
           >
-            <Logo label={dict.nav.home} />
+            <Logo label={dict.nav.home} className="h-8 w-auto md:h-10" />
           </Link>
 
           <NavLinks items={items} label={dict.nav.main} className="mx-auto hidden lg:block" />

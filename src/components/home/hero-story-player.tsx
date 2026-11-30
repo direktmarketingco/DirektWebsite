@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Locale } from "@/i18n/config";
 import type { VideoKey } from "@/content/videos";
 import { videos } from "@/content/videos";
 import { VideoSlot } from "@/components/ui/video-slot";
 import { Icon } from "@/components/ui/icons";
-import { LogoMark } from "@/components/ui/logo";
+import { Avatar } from "@/components/ui/logo";
 
 const SEGMENT_SECONDS = 7;
 const REDUCED = "(prefers-reduced-motion: reduce)";
@@ -48,7 +48,7 @@ export function HeroStoryPlayer({
   const current = segments[index];
 
   return (
-    <div className="relative flex min-h-[calc(100svh-var(--header-h)-var(--tabbar-h)-var(--frame-gap))] flex-col overflow-hidden rounded-[var(--radius-lg)] bg-surface-2 md:min-h-[min(860px,calc(100svh-var(--header-h)-var(--frame-gap)))]">
+    <div className="relative flex min-h-[calc(100svh-var(--header-h)-var(--tabbar-h)-var(--frame-gap))] flex-col overflow-hidden rounded-[var(--radius-lg)] bg-hero md:min-h-[min(860px,calc(100svh-var(--header-h)-var(--frame-gap)))]">
       {/* Media: one layer per segment, the current one visible. */}
       <div className="absolute inset-0" aria-hidden={false}>
         {segments.map((segment, i) => {
@@ -62,10 +62,8 @@ export function HeroStoryPlayer({
               }`}
               aria-hidden={!active}
             >
-              {segment.video === "heroLogo" && !hasFile ? (
-                <div className="flex size-full items-start justify-center pt-[24%] md:items-center md:pt-0 md:pb-[18%]">
-                  <LogoMark className="size-24 md:size-40" />
-                </div>
+              {segment.video === "heroLogo" && hasFile ? (
+                <LogoReveal active={active} reduced={reduced} label={videos.heroLogo.description[locale]} />
               ) : (
                 <VideoSlot name={segment.video} locale={locale} className="size-full" playing={active && running} />
               )}
@@ -73,7 +71,7 @@ export function HeroStoryPlayer({
           );
         })}
         {/* Keeps the headline readable over any clip. */}
-        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-surface-2 via-surface-2/80 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-hero via-hero/80 to-transparent" />
       </div>
 
       {/* Story chrome: segments, name, pause. */}
@@ -112,9 +110,7 @@ export function HeroStoryPlayer({
         </div>
         <div className="mt-2 flex items-center justify-between gap-4">
           <p className="flex items-center gap-2.5 text-[0.875rem]">
-            <span className="block size-8 rounded-full border-2 border-accent p-[2px]">
-              <span className="block size-full rounded-full bg-accent" />
-            </span>
+            <Avatar ring className="size-9" />
             <strong className="font-[680]">{labels.name}</strong>
             <span className="text-muted" aria-live="polite">
               {current.label}
@@ -136,5 +132,41 @@ export function HeroStoryPlayer({
 
       <div className="relative z-10 mt-auto">{children}</div>
     </div>
+  );
+}
+
+/**
+ * The client's logo reveal. Plays once from the start each time its segment
+ * becomes active and holds on the full logo. Shown whole and centred above the
+ * headline, its edges faded into the hero background (same #f9f9f9).
+ * Reduced motion: the final frame (poster) only.
+ */
+function LogoReveal({ active, reduced, label }: { active: boolean; reduced: boolean; label: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const video = videos.heroLogo;
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || reduced) return;
+    if (active) {
+      el.currentTime = 0;
+      el.play().catch(() => undefined);
+    } else {
+      el.pause();
+    }
+  }, [active, reduced]);
+
+  return (
+    <video
+      ref={ref}
+      muted
+      playsInline
+      preload="auto"
+      poster={video.poster ?? undefined}
+      aria-label={label}
+      className="absolute top-14 left-1/2 aspect-video w-full max-w-[760px] -translate-x-1/2 object-contain [mask-image:radial-gradient(ellipse_70%_65%_at_50%_50%,#000_55%,transparent_100%)] md:top-16 md:w-[62%] lg:top-10"
+    >
+      <source src={video.mp4 ?? undefined} type="video/mp4" />
+    </video>
   );
 }

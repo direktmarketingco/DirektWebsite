@@ -6,6 +6,7 @@ import { serviceSlugs, serviceVisuals, type ServiceSlug } from "@/content/servic
 import { whatsappLink } from "@/content/site";
 import { ButtonLink, TextLink } from "@/components/ui/button";
 import { Photo } from "@/components/ui/photo";
+import { VideoSlot } from "@/components/ui/video-slot";
 
 type Props = { locale: Locale; dict: Dictionary; slug: ServiceSlug };
 
@@ -53,11 +54,13 @@ export function ServiceHero({ locale, dict, slug }: Props) {
           </div>
         </div>
         <div className="col-span-12 sm:col-span-8 lg:col-span-5">
-          <Photo
-            name={serviceVisuals[slug].image}
+          {/* The service's stock clip when it exists, otherwise its Direkt mockup. */}
+          <VideoSlot
+            name={serviceVisuals[slug].video}
             locale={locale}
             sizes="(min-width: 1024px) 40vw, (min-width: 640px) 66vw, 100vw"
             className="aspect-[4/5] rounded-[var(--radius-md)]"
+            controls={{ pause: dict.home.studio.pause, play: dict.home.studio.play }}
             eager
           />
         </div>

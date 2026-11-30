@@ -1,31 +1,48 @@
-type LogoProps = { className?: string; withText?: boolean; label?: string };
+/**
+ * The Direkt Marketing logo (traced from the client's logo reveal, red gradient D
+ * #E4002B to #A80020, wordmark #121316). Files live in /public/brand so the
+ * browser caches them once for every page.
+ */
 
-/** Accent tile with an up-right arrow: "direct" as a mark. */
-export function LogoMark({ className }: { className?: string }) {
+/** The D mark alone, e.g. avatars and small spaces. */
+export function LogoMark({ className = "size-8" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" className={className}>
-      <rect width="32" height="32" rx="9" fill="var(--c-accent)" />
-      <path
-        d="M11.3 9.25h11.5v11.5h-3.2v-6.1l-8.1 8.1-2.3-2.3 8.1-8.1h-6z"
-        fill="var(--c-on-accent)"
-      />
-    </svg>
+    // eslint-disable-next-line @next/next/no-img-element -- static SVG, no optimisation needed
+    <img src="/brand/direkt-mark.svg" alt="" aria-hidden="true" width={32} height={32} className={className} />
   );
 }
 
-export function Logo({ className, withText = true, label = "Direkt Marketing" }: LogoProps) {
+/** Full logo: D mark + DIREKT MARKETING. Height drives the size (aspect 3.27:1). */
+export function Logo({
+  className = "h-9 w-auto md:h-10",
+  label = "Direkt Marketing",
+}: {
+  className?: string;
+  label?: string;
+  /** Kept for v1 call sites; the real logo always includes the wordmark. */
+  withText?: boolean;
+}) {
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className ?? ""}`}>
-      <LogoMark className="size-8 shrink-0" />
-      {withText ? (
-        <span
-          aria-hidden="true"
-          className="text-[1.375rem] leading-none font-[800] tracking-[-0.04em] [font-stretch:125%]"
-        >
-          direkt
-        </span>
-      ) : null}
-      <span className="sr-only">{label}</span>
+    // eslint-disable-next-line @next/next/no-img-element -- static SVG, no optimisation needed
+    <img src="/brand/direkt-logo.svg" alt={label} width={2328} height={711} className={className} />
+  );
+}
+
+/**
+ * Social-app avatar: the D mark in a white circle with a hairline, used as the
+ * "profile picture" on posts, the poll, chat bubbles and the story header.
+ */
+export function Avatar({ className = "size-8", ring = false }: { className?: string; ring?: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`relative block shrink-0 rounded-full bg-bg ${
+        ring ? "border-2 border-accent p-[2px]" : "border border-line"
+      } ${className}`}
+    >
+      <span className="flex size-full items-center justify-center rounded-full bg-bg">
+        <LogoMark className="size-[62%]" />
+      </span>
     </span>
   );
 }

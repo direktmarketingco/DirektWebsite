@@ -22,6 +22,7 @@ export function VideoSlot({
   tone = "light",
   playing,
   sizes = "100vw",
+  eager = false,
 }: {
   name: VideoKey;
   locale: Locale;
@@ -34,6 +35,8 @@ export function VideoSlot({
   playing?: boolean;
   /** Responsive sizes hint for the fallback photo. */
   sizes?: string;
+  /** Above the fold: load the fallback photo eagerly. */
+  eager?: boolean;
 }) {
   const video = videos[name];
   const ref = useRef<HTMLVideoElement>(null);
@@ -77,6 +80,8 @@ export function VideoSlot({
           alt={photo.alt[locale]}
           fill
           sizes={sizes}
+          loading={eager ? "eager" : "lazy"}
+          fetchPriority={eager ? "high" : "auto"}
           className="object-cover"
           style={photo.position ? { objectPosition: photo.position } : undefined}
         />

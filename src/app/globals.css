@@ -14,18 +14,20 @@
   --c-bg: #ffffff;
   --c-surface: #ffffff;
   --c-surface-2: #f4f2f2;
+  /* The logo video's background, so the hero and the video meet without an edge. */
+  --c-hero: #f9f9f9;
   --c-ink: #000000;
   --c-muted: #6a6464;
   --c-line: #e6e2e2;
-  /* TODO(client): replace with the exact red from the logo file, then re-check contrast. */
-  --c-accent: #d7191f;
-  --c-accent-ink: #b5141a;
+  /* Logo red (#E4002B, 4.85:1 on white) and its deep end (#A80020, 7.8:1) for small red text and hover. */
+  --c-accent: #e4002b;
+  --c-accent-ink: #a80020;
   --c-on-accent: #ffffff;
   --c-band: #000000;
   --c-on-band: #ffffff;
   --c-band-muted: #b8b1b1;
   --c-band-line: #2e2a2a;
-  --c-danger: #b5141a;
+  --c-danger: #a80020;
   --c-success: #1e8a4c;
   --shadow-tint: 0 30% 8%;
 
@@ -58,6 +60,7 @@
   --color-bg: var(--c-bg);
   --color-surface: var(--c-surface);
   --color-surface-2: var(--c-surface-2);
+  --color-hero: var(--c-hero);
   --color-ink: var(--c-ink);
   --color-muted: var(--c-muted);
   --color-line: var(--c-line);
