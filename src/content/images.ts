@@ -31,6 +31,12 @@ export const imageKeys = [
   "about",
   "contact",
   "city",
+  "studio",
+  "stillCameras",
+  "stillBox",
+  "stillSet",
+  "stillCards",
+  "stillProduct",
 ] as const;
 
 export type ImageKey = (typeof imageKeys)[number];
@@ -200,6 +206,68 @@ export const images: Record<ImageKey, SiteImage> = {
     },
     credit: { name: "Adventure Albania (Dirk Pohlers)", url: "https://unsplash.com/@adventurealbania" },
     position: "50% 65%",
+  },
+  // No people: an empty photo studio set. Background of the black studio band until its video arrives.
+  studio: {
+    src: "https://images.unsplash.com/photo-1471341971476-ae15ff5dd4ea",
+    width: 5472,
+    height: 3648,
+    alt: {
+      en: "An empty photo studio with softboxes and strobe lights set up in front of a dark backdrop.",
+      sq: "Një studio fotografike bosh, me softbox dhe drita strobo të vendosura para një sfondi të errët.",
+    },
+    credit: { name: "Alexander Dummer", url: "https://unsplash.com/@4dgraphic" },
+    position: "50% 50%",
+  },
+  // No people. Stand-in still until its video arrives. Source: https://unsplash.com/photos/two-canon-cameras-on-tripods-9ZMVjbaYO4o (Unsplash License)
+  stillCameras: {
+    src: "https://images.unsplash.com/photo-1792228170657-6fe42ba0a52f",
+    width: 4000,
+    height: 5000,
+    alt: {
+      en: "Two cameras on tripods against a plain grey wall.",
+      sq: "Dy aparate fotografike mbi trekëmbësha përpara një muri gri.",
+    },
+  },
+  // No people. Stand-in still until its video arrives. Source: https://unsplash.com/photos/neonbrand-box-VwAOjP-m3bA (Unsplash License)
+  stillBox: {
+    src: "https://images.unsplash.com/photo-1495846111602-a16f6a1ede09",
+    width: 4000,
+    height: 5000,
+    alt: {
+      en: "A branded box ready to be opened.",
+      sq: "Një kuti me markë, gati për t'u hapur.",
+    },
+  },
+  // No people. Stand-in still until its video arrives. Source: https://unsplash.com/photos/studio-setup-with-lights-camera-and-table-kqLeFAf9npk (Unsplash License)
+  stillSet: {
+    src: "https://images.unsplash.com/photo-1765372860684-69f0e2524694",
+    width: 4000,
+    height: 5000,
+    alt: {
+      en: "A product photo set with studio lights, a camera and a table.",
+      sq: "Një set fotografimi produktesh me drita studioje, aparat dhe tavolinë.",
+    },
+  },
+  // No people. Stand-in still until its video arrives. Source: https://unsplash.com/photos/two-blank-business-cards-sitting-on-top-of-each-other-XdlhXRH_UJw (Unsplash License)
+  stillCards: {
+    src: "https://images.unsplash.com/photo-1623305463957-df17547327cb",
+    width: 4000,
+    height: 5000,
+    alt: {
+      en: "Two business cards stacked on top of each other.",
+      sq: "Dy kartëvizita të vendosura njëra mbi tjetrën.",
+    },
+  },
+  // No people. Stand-in still until its video arrives. Source: https://unsplash.com/photos/product-bottle-on-driftwood-under-studio-lights-NBVJijwnnV4 (Unsplash License)
+  stillProduct: {
+    src: "https://images.unsplash.com/photo-1763970586854-62e14f07ae35",
+    width: 4000,
+    height: 5000,
+    alt: {
+      en: "A product bottle on driftwood under studio lights.",
+      sq: "Një shishe produkti mbi një copë druri nën dritat e studios.",
+    },
   },
 };
 

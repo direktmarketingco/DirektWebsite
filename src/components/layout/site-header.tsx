@@ -2,14 +2,17 @@ import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { localePath, paths } from "@/lib/routes";
-import { whatsappLink } from "@/content/site";
 import { Logo } from "@/components/ui/logo";
 import { ButtonLink } from "@/components/ui/button";
 import { HeaderShell } from "./header-shell";
 import { NavLinks, type NavItem } from "./nav-links";
 import { LanguageSwitch } from "./language-switch";
-import { MobileMenu } from "./mobile-menu";
+import { TabBar } from "./tab-bar";
 
+/**
+ * Desktop: logo, five links, language and the red audit button.
+ * Phone: logo and language on top; navigation moves to the floating tab bar.
+ */
 export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const items: NavItem[] = [
     { href: localePath(locale, paths.services), label: dict.nav.services },
@@ -41,25 +44,23 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
           <NavLinks items={items} label={dict.nav.main} className="mx-auto hidden lg:block" />
 
           <div className="flex items-center gap-3">
-            <LanguageSwitch locale={locale} label={dict.nav.language} className="max-sm:hidden" />
-            <ButtonLink href={audit} variant="primary" className="max-md:hidden">
+            <LanguageSwitch locale={locale} label={dict.nav.language} />
+            <ButtonLink href={audit} variant="primary" className="max-lg:hidden">
               {dict.cta.audit}
             </ButtonLink>
-            <MobileMenu
-              items={items}
-              locale={locale}
-              labels={{
-                menu: dict.nav.menu,
-                close: dict.nav.close,
-                language: dict.nav.language,
-                nav: dict.nav.main,
-              }}
-              cta={{ href: audit, label: dict.cta.audit }}
-              whatsapp={{ href: whatsappLink(), label: dict.cta.whatsapp }}
-            />
           </div>
         </div>
       </HeaderShell>
+      <TabBar
+        label={dict.nav.main}
+        items={[
+          { href: localePath(locale), label: dict.nav.homeTab, icon: "home", exact: true },
+          { href: localePath(locale, paths.services), label: dict.nav.services, icon: "grid" },
+          { href: audit, label: dict.nav.contact, icon: "send", primary: true },
+          { href: localePath(locale, paths.packages), label: dict.nav.packages, icon: "tag" },
+          { href: localePath(locale, paths.about), label: dict.nav.about, icon: "user" },
+        ]}
+      />
     </>
   );
 }

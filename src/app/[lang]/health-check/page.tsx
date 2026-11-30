@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({
     locale,
     path: paths.check,
-    title: dict.nav.check,
+    title: dict.meta.pageTitles.check,
     description: dict.check.sub,
   });
 }

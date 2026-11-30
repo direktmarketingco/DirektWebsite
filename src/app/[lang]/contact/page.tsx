@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({
     locale,
     path: paths.contact,
-    title: dict.nav.contact,
+    title: dict.meta.pageTitles.contact,
     description: dict.contact.sub,
   });
 }

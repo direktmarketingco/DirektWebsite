@@ -38,9 +38,8 @@ export const site = {
   ],
 
   /**
-   * Monthly package prices in EUR. Leave null to show "price on request".
-   * Visible prices usually bring more enquiries, so fill these in when you can.
-   * TODO(client): set real prices.
+   * Monthly package prices in EUR. Not shown on the site: packages are
+   * described without prices and ask for a quote (client decision, 30 Nov 2026).
    */
   prices: {
     start: null as number | null,

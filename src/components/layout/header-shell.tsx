@@ -19,7 +19,7 @@ export function HeaderShell({ children }: { children: ReactNode }) {
   return (
     <header
       data-raised={raised || undefined}
-      className="sticky top-0 z-40 border-b border-transparent bg-bg/90 backdrop-blur-md transition-colors duration-300 data-[raised]:border-line"
+      className="sticky top-0 z-40 border-b border-transparent bg-bg transition-colors duration-200 data-[raised]:border-line"
     >
       {children}
     </header>

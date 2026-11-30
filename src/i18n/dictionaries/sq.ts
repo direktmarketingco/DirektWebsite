@@ -6,6 +6,14 @@ import type { Dictionary } from "./en";
  */
 const sq: Dictionary = {
   meta: {
+    // Albanian page titles for search results (nav labels stay in English).
+    pageTitles: {
+      services: "Shërbime marketingu dixhital",
+      packages: "Paketa mujore marketingu",
+      check: "Vlerësim falas i marketingut tuaj",
+      about: "Rreth agjencisë Direkt Marketing",
+      contact: "Kontakt dhe analizë falas",
+    },
     siteTitle: "Direkt Marketing | Agjenci marketingu dixhital për Shqipërinë dhe Kosovën",
     titleTemplate: "%s | Direkt Marketing",
     description:
@@ -14,11 +22,13 @@ const sq: Dictionary = {
   },
 
   nav: {
-    services: "Shërbimet",
-    packages: "Paketat",
-    check: "Vlerësimi falas",
-    about: "Rreth nesh",
-    contact: "Kontakt",
+    // Navigation and footer link labels stay in English in both languages (client decision).
+    homeTab: "Home",
+    services: "Services",
+    packages: "Packages",
+    check: "Health check",
+    about: "About",
+    contact: "Contact",
     menu: "Menyja",
     close: "Mbyll",
     skip: "Kalo te përmbajtja",
@@ -45,6 +55,13 @@ const sq: Dictionary = {
       titleTail: "juaj i radhës.",
       carousel: { pause: "Ndalo fotot", play: "Luaj fotot", show: "Shfaq foton {n}" },
       sub: "Rrjete sociale, reklama, foto e video dhe website për bizneset në Shqipëri dhe Kosovë. Një ekip, numra të qartë çdo muaj.",
+      story: {
+        name: "direkt",
+        segments: ["Animacioni i logos", "Nga kutia te kamera", "Gati për publikim"],
+        pause: "Ndalo videon",
+        play: "Luaj videon",
+        segment: "Pjesa {n} nga {total}",
+      },
     },
     channels: {
       label: "Kanalet që planifikojmë, menaxhojmë dhe raportojmë",
@@ -82,9 +99,9 @@ const sq: Dictionary = {
       ],
     },
     services: {
-      title: "Pesë shërbime. Një ekip që i lidh bashkë.",
+      title: "Tetë shërbime. Një ekip që i lidh bashkë.",
       sub: "Zgjidhni një, ose na lini të merremi me gjithçka. Çdo shërbim matet me të njëjtin qëllim: më shumë klientë.",
-      indexLabel: "Pesë shërbimet",
+      indexLabel: "Tetë shërbimet",
       more: "Shihni gjithçka që përfshihet",
     },
     market: {
@@ -115,6 +132,8 @@ const sq: Dictionary = {
     },
     process: {
       title: "Për të filluar mjafton një bisedë.",
+      opener: "Përshëndetje. Dua më shumë klientë nga Instagrami.",
+      when: ["Dita 1", "Java 1", "Çdo muaj"],
       steps: [
         {
           title: "Analizë falas",
@@ -199,7 +218,49 @@ const sq: Dictionary = {
     faq: {
       title: "Pyetje para se të filloni",
     },
+    stories: {
+      title: "Tetë shërbime. Një ekip që i lidh bashkë.",
+      sub: "Prekni një rreth për të parë si punon secili shërbim, në tri pamje të shkurtra.",
+      viewerLabel: "Historia e shërbimit: {name}",
+      close: "Mbyll",
+      prev: "Pamja e mëparshme",
+      next: "Pamja tjetër",
+      pause: "Ndalo",
+      play: "Vazhdo",
+      problemLabel: "Ajo që dëgjojmë shpesh",
+      includedLabel: "Çfarë bëjmë",
+      outcomeLabel: "Çfarë fitoni",
+      open: "Shiko shërbimin",
+    },
+    formats: {
+      title: "Formatet që prodhojmë çdo muaj.",
+      sub: "Reels, karusele dhe reklama të menduara për telefonin, jo për prezantimin.",
+      example: "Shembull",
+      items: [
+        {
+          kind: "Reel",
+          caption: "Reel 15 sekonda: produkti, çmimi dhe si porositet, brenda tre sekondave të para.",
+        },
+        {
+          kind: "Karusel",
+          caption: "Karusel me pesë faqe: çfarë merr klienti, me çmim dhe butonin për mesazh.",
+        },
+        {
+          kind: "Reklamë",
+          caption: "Reklamë për mesazhe në WhatsApp, me një qëllim dhe buxhet ditor të caktuar.",
+        },
+      ],
+    },
+    studio: {
+      title: "Nga kutia te kamera.",
+      sub: "Produktet tuaja i fotografojmë dhe i filmojmë për rrjetet sociale, në formatin që kërkon çdo platformë.",
+      pause: "Ndalo videon",
+      play: "Luaj videon",
+    },
     final: {
+      chatName: "direkt",
+      chatStatus: "përgjigjet brenda një dite pune",
+      greeting: "Përshëndetje! Na dërgoni Instagramin ose website-in tuaj dhe ju kthejmë një analizë të shkurtër.",
       title: "Le ta gjejmë klientin tuaj të radhës.",
       sub: "Na dërgoni Instagramin ose website-in tuaj. Brenda një dite pune merrni një analizë të shkurtër me tri ndryshimet që do të bënim të parat.",
     },
@@ -213,10 +274,56 @@ const sq: Dictionary = {
     goodForTitle: "Ju përshtatet nëse",
     outcomeTitle: "Çfarë fitoni",
     otherTitle: "Shërbime të tjera",
+    faqTitle: "Pyetje për këtë shërbim",
+    otherSub: "Shërbimet punojnë më mirë bashkë. Prekni një për ta parë.",
     items: {
+      "digital-marketing": {
+        name: "Marketing dixhital",
+        story: "Marketing dixhital",
+        short: "Një strategji e vetme për rrjetet sociale, reklamat, Google dhe website-in, me një qëllim që matet.",
+        seoTitle: "Marketing dixhital për biznese në Shqipëri dhe Kosovë",
+        seoDescription:
+          "Strategji marketingu dixhital për biznese të vogla dhe të mesme: rrjete sociale, reklama në Meta dhe Google, SEO dhe raport mujor me numra të qartë.",
+        problem:
+          "Postojmë, sponsorizojmë herë pas here, kemi edhe website, por nuk e dimë çfarë na sjell klientë.",
+        intro:
+          "Shumica e bizneseve nuk kanë nevojë për më shumë kanale, por për një plan që i lidh ato. Nisemi nga qëllimi juaj, zgjedhim kanalet që ia vlejnë dhe çdo muaj ju tregojmë çfarë solli secili.",
+        deliverables: [
+          "Analizë e plotë e pranisë suaj online dhe e konkurrentëve",
+          "Strategji 90-ditore me qëllim, buxhet dhe kanale të zgjedhura",
+          "Rruga e klientit: nga postimi ose reklama te mesazhi, telefonata ose blerja",
+          "Matje të vendosura saktë në website, rrjete sociale dhe WhatsApp",
+          "Koordinim i rrjeteve sociale, reklamave, SEO-së dhe website-it",
+          "Raport mujor në gjuhë të thjeshtë dhe takim për hapat e radhës",
+        ],
+        goodFor:
+          "Bëni pak nga të gjitha, por askush nuk e mban pamjen e plotë dhe nuk e dini çfarë funksionon.",
+        outcome:
+          "Një plan i qartë, kanale që punojnë bashkë dhe një numër që e kuptoni: sa ju kushton një klient i ri.",
+        faq: [
+          {
+            q: "Çfarë përfshin marketingu dixhital për një biznes të vogël?",
+            a: "Gjithçka që e sjell një klient nga telefoni te dera juaj: rrjetet sociale, reklamat, profilin në Google dhe website-in. I planifikojmë bashkë, që të mos paguani për kanale që nuk sjellin asgjë.",
+          },
+          {
+            q: "Kur shihen rezultatet e para?",
+            a: "Reklamat mund të sjellin mesazhe që në javët e para, ndërsa rrjetet sociale dhe SEO-ja ndërtohen me muaj. Në strategjinë 90-ditore shkruajmë çfarë presim të shihni dhe kur.",
+          },
+          {
+            q: "A duhet t'i marr të gjitha shërbimet?",
+            a: "Jo. Pas analizës ju rekomandojmë vetëm kanalet që kanë kuptim për biznesin dhe buxhetin tuaj. Mund të filloni me një dhe të shtoni më vonë.",
+          },
+        ],
+      },
       "social-media": {
         name: "Menaxhim i rrjeteve sociale",
+        story: "Rrjete sociale",
         short: "Plan, përmbajtje dhe komunikim me ndjekësit në Instagram, Facebook dhe TikTok.",
+        seoTitle: "Menaxhim i rrjeteve sociale: Instagram, Facebook, TikTok",
+        seoDescription:
+          "Menaxhojmë Instagramin, Facebookun dhe TikTokun e biznesit tuaj: plan mujor, postime, video të shkurtra, përgjigje ndaj mesazheve dhe raport mujor.",
+        problem:
+          "Postojmë kur kemi kohë, ndjekësit nuk rriten dhe mesazhet mbeten pa përgjigje.",
         intro:
           "I menaxhojmë faqet tuaja si pjesë e biznesit, sepse janë të tilla. Plan mujor, përmbajtje që ju ngjan dhe përgjigje që nuk i lënë klientët të presin.",
         deliverables: [
@@ -231,10 +338,30 @@ const sq: Dictionary = {
           "Postoni rrallë, mbështeteni te shabllonet, ose nuk keni kohë t'u përgjigjeni mesazheve.",
         outcome:
           "Një faqe që duket aktive dhe e besueshme, dhe një rrjedhë e rregullt mesazhesh nga njerëz afër jush.",
+        faq: [
+          {
+            q: "Sa postime bëni në muaj?",
+            a: "Varet nga paketa. Numri i postimeve, videove dhe stories shkruhet qartë në çdo paketë, dhe planin e miratoni ju para se të publikohet.",
+          },
+          {
+            q: "Kush e krijon përmbajtjen?",
+            a: "Ne e planifikojmë, e dizajnojmë dhe e montojmë. Për foto dhe video të vërteta të biznesit tuaj organizojmë xhirime, që faqja të mos mbështetet te fotot stock.",
+          },
+          {
+            q: "Në cilat platforma punoni?",
+            a: "Kryesisht në Instagram, Facebook dhe TikTok. Zgjedhim bashkë ku janë klientët tuaj dhe nuk ju shtyjmë në platforma që nuk ju sjellin asgjë.",
+          },
+        ],
       },
       "paid-ads": {
         name: "Reklama me pagesë",
+        story: "Reklama",
         short: "Fushata në Meta, Google dhe TikTok me një qëllim, buxhet të caktuar dhe matje të vërtetë.",
+        seoTitle: "Reklama në Facebook, Instagram, Google dhe TikTok",
+        seoDescription:
+          "Fushata reklamash në Meta, Google dhe TikTok për bizneset në Shqipëri dhe Kosovë, me qëllim të qartë, matje të saktë dhe raport për koston e çdo rezultati.",
+        problem:
+          "Kemi sponsorizuar postime dhe kemi paguar, por nuk e dimë nëse na erdhi ndonjë klient prej tyre.",
         intro:
           "Sponsorizimi i një postimi nuk është strategji. Ndërtojmë fushata rreth një qëllimi të vetëm, masim çdo mesazh, telefonatë dhe shitje që mundemi, dhe e kalojmë buxhetin te ajo që funksionon.",
         deliverables: [
@@ -249,10 +376,68 @@ const sq: Dictionary = {
           "Jeni gati të vini një buxhet mujor pas rritjes dhe doni të dini saktë çfarë ju kthen.",
         outcome:
           "Një kosto e parashikueshme për mesazh, telefonatë ose shitje, dhe një përgjigje e qartë për pyetjen: a ia vlen?",
+        faq: [
+          {
+            q: "A përfshihet buxheti i reklamave në çmim?",
+            a: "Jo. Buxhetin e reklamave e paguani ju direkt te Meta, Google ose TikTok. Tarifa jonë mbulon strategjinë, kreativët, konfigurimin dhe menaxhimin, që çdo euro të shihet në llogarinë tuaj.",
+          },
+          {
+            q: "Sa duhet të shpenzoj për reklama?",
+            a: "Varet nga qëllimi dhe nga vlera e një klienti për biznesin tuaj. Ju propozojmë një shumë fillestare, e testojmë dhe e rrisim vetëm kur numrat e justifikojnë.",
+          },
+          {
+            q: "Çfarë ndryshimi ka mes butonit Boost dhe një fushate?",
+            a: "Boost e shfaq një postim te më shumë njerëz. Një fushatë ka një qëllim, si mesazhe ose telefonata, një audiencë të zgjedhur, disa versione reklamash dhe matje, që buxheti të shkojë te ajo që sjell klientë.",
+          },
+        ],
+      },
+      "product-marketing": {
+        name: "Marketing produkti",
+        story: "Marketing produkti",
+        short: "Pozicionim, foto, video dhe fushata lançimi që e bëjnë produktin tuaj të dallohet dhe të shitet.",
+        seoTitle: "Marketing produkti dhe lançim produktesh të reja",
+        seoDescription:
+          "Ndihmojmë bizneset në Shqipëri dhe Kosovë të lançojnë dhe të shesin produkte: pozicionim, foto produkti, video, faqe produkti dhe fushata reklamash.",
+        problem:
+          "Kemi një produkt të mirë, por në rrjete duket si gjithë të tjerët dhe njerëzit nuk e kuptojnë pse ia vlen.",
+        intro:
+          "Një produkt shitet kur njerëzit kuptojnë shpejt për kë është dhe pse është më i miri për ta. E gjejmë atë arsye, e tregojmë me foto dhe video të vërteta dhe e çojmë te njerëzit e duhur me një plan lançimi.",
+        deliverables: [
+          "Pozicionim: për kë është produkti, çfarë problemi zgjidh dhe si krahasohet",
+          "Mesazhi kryesor dhe tekste për rrjete, reklama dhe faqen e produktit",
+          "Foto produkti dhe video të shkurtra që e tregojnë në përdorim",
+          "Faqe produkti ose landing page për shitje online",
+          "Plan lançimi me reklama, postime dhe oferta për javët e para",
+          "Matje e shitjeve dhe përmirësim i fushatës çdo javë",
+        ],
+        goodFor:
+          "Po lançoni një produkt të ri, shitni online, ose produkti juaj humbet mes ofertave të konkurrentëve.",
+        outcome:
+          "Një produkt që kuptohet në pak sekonda, duket i besueshëm dhe ka një plan të qartë për t'u shitur.",
+        faq: [
+          {
+            q: "Çfarë ndryshimi ka mes marketingut të produktit dhe reklamave?",
+            a: "Reklamat e çojnë mesazhin te njerëzit. Marketingu i produktit vendos cili është ai mesazh: për kë është produkti, pse ia vlen dhe si tregohet. Pa këtë hap, edhe buxheti më i madh shpenzohet keq.",
+          },
+          {
+            q: "A e fotografoni dhe e filmoni produktin vetë?",
+            a: "Po. I fotografojmë dhe i filmojmë produktet tuaja në formatet që kërkon çdo platformë dhe faqja e produktit.",
+          },
+          {
+            q: "A punoni edhe me dyqane online?",
+            a: "Po. Përgatisim fotot, tekstet dhe faqet e produkteve për dyqanin tuaj online, si dhe fushatat që sjellin blerës te ato faqe.",
+          },
+        ],
       },
       "content-video": {
-        name: "Prodhim përmbajtjeje dhe video",
+        name: "Prodhim foto dhe video",
+        story: "Foto dhe video",
         short: "Ditë xhirimi foto dhe video në biznesin tuaj, të përpunuara për çdo kanal.",
+        seoTitle: "Prodhim foto dhe video për rrjete sociale dhe reklama",
+        seoDescription:
+          "Foto dhe video për biznesin tuaj: xhirime në vend, foto produktesh, Reels dhe TikTok të montuara me titra, gati për rrjetet sociale dhe reklamat.",
+        problem:
+          "Fotot tona janë nga telefoni ose nga interneti dhe nuk e tregojnë sa i mirë është biznesi.",
         intro:
           "Klientët i besojnë asaj që duket e vërtetë. Vijmë në biznesin tuaj, fotografojmë dhe filmojmë ambientin, produktet dhe njerëzit, dhe i përpunojmë për rrjetet sociale, reklamat dhe website-in.",
         deliverables: [
@@ -266,28 +451,30 @@ const sq: Dictionary = {
         goodFor: "Faqja juaj mbështetet te fotot stock, shabllonet ose imazhet me AI.",
         outcome:
           "Muaj të tërë përmbajtjeje që duket si biznesi juaj, jo si i gjithë të tjerëve.",
-      },
-      branding: {
-        name: "Branding dhe dizajn",
-        short: "Logo, ngjyra, shkrime dhe shabllone që ju bëjnë të njohshëm kudo.",
-        intro:
-          "Marka është ajo që njerëzit mbajnë mend pasi ju kalojnë me scroll. Ndërtojmë identitete të thjeshta që funksionojnë në vitrinë, në menu dhe në një video vertikale.",
-        deliverables: [
-          "Logo dhe variantet e saj",
-          "Ngjyra, shkrime dhe një udhëzues i thjeshtë marke",
-          "Shabllone për rrjetet sociale",
-          "Menu, fletëpalosje, tabela dhe paketim",
-          "Zëri i markës: si flisni në shqip dhe në anglisht",
-          "Skedarë të rregullt, të dorëzuar te ju",
+        faq: [
+          {
+            q: "Ku bëhen xhirimet?",
+            a: "Zakonisht në biznesin tuaj, sepse klientët duan të shohin vendin e vërtetë. Për produktet mund të xhirojmë edhe në një ambient me dritë dhe sfond të kontrolluar.",
+          },
+          {
+            q: "A përdorni foto stock ose imazhe me AI?",
+            a: "Jo për biznesin tuaj. Klientët i besojnë asaj që duket e vërtetë, prandaj fotografojmë dhe filmojmë ambientin, produktet dhe punën tuaj.",
+          },
+          {
+            q: "Kujt i përkasin fotot dhe videot?",
+            a: "Juve. Merrni një arkivë me fotot dhe videot e përpunuara, që mund t'i përdorni kudo.",
+          },
         ],
-        goodFor:
-          "Sapo po filloni, po ribrandoheni, ose pamja juaj ndryshon me çdo dizajner.",
-        outcome:
-          "Një pamje e njëtrajtshme, që çdo postim, reklamë dhe tabelë të ndërtojë të njëjtën markë.",
       },
-      websites: {
-        name: "Website dhe landing page",
+      "web-design": {
+        name: "Web design dhe website",
+        story: "Web design",
         short: "Website dhe landing page të shpejta, të ndërtuara për t'i kthyer vizitat në kërkesa.",
+        seoTitle: "Web design dhe website për biznese në Shqipëri",
+        seoDescription:
+          "Dizajnojmë dhe ndërtojmë website dhe landing page të shpejta, dygjuhëshe, të përshtatura për telefonin dhe Google, që sjellin telefonata dhe mesazhe.",
+        problem:
+          "Website-i ynë është i vjetër, hapet ngadalë në telefon dhe askush nuk na kontakton prej tij.",
         intro:
           "Reklamat dhe postimet i dërgojnë njerëzit diku. Ne sigurohemi që ai vend hapet shpejt, punon mirë në telefon dhe e bën të lehtë të telefononi, të shkruani ose të rezervoni.",
         deliverables: [
@@ -302,6 +489,95 @@ const sq: Dictionary = {
           "Nuk keni website, e keni të vjetruar, ose reklamat i dërgojnë njerëzit në një faqe që nuk sjell kërkesa.",
         outcome:
           "Një website që u përgjigjet pyetjeve shpejt dhe i kthen vizitorët në telefonata, mesazhe dhe rezervime.",
+        faq: [
+          {
+            q: "Sa kohë duhet për të ndërtuar një website?",
+            a: "Varet nga numri i faqeve dhe nga përmbajtja. Një landing page është gati më shpejt se një website me shumë faqe. Afatin e saktë e shkruajmë në ofertë para se të fillojmë.",
+          },
+          {
+            q: "A do të duket website-i im në Google?",
+            a: "Çdo website ndërtohet me bazat e SEO-së: tituj dhe përshkrime për çdo faqe, shpejtësi në telefon, hartë të faqes dhe lidhje me profilin tuaj në Google. Për më shumë vizita nga kërkimi, shihni shërbimin SEO.",
+          },
+          {
+            q: "A mund ta përditësoj vetë pas dorëzimit?",
+            a: "Po. Në dorëzim ju japim aksesin dhe skedarët, dhe ju trajnojmë si të ndryshoni tekstet, fotot dhe çmimet vetë.",
+          },
+        ],
+      },
+      branding: {
+        name: "Branding dhe identitet vizual",
+        story: "Branding",
+        short: "Logo, ngjyra, shkrime dhe shabllone që ju bëjnë të njohshëm kudo.",
+        seoTitle: "Branding, logo dhe identitet vizual për biznese",
+        seoDescription:
+          "Krijojmë logo, ngjyra, shkrime dhe shabllone për rrjete sociale, menu dhe paketim, që biznesi juaj të njihet menjëherë kudo ku shfaqet.",
+        problem:
+          "Logoja jonë duket ndryshe në çdo vend dhe njerëzit nuk na njohin nga postimet.",
+        intro:
+          "Marka është ajo që njerëzit mbajnë mend pasi ju kalojnë me scroll. Ndërtojmë identitete të thjeshta që funksionojnë në vitrinë, në menu dhe në një video vertikale.",
+        deliverables: [
+          "Logo dhe variantet e saj",
+          "Ngjyra, shkrime dhe një udhëzues i thjeshtë marke",
+          "Shabllone për rrjetet sociale",
+          "Menu, fletëpalosje, tabela dhe paketim",
+          "Zëri i markës: si flisni në shqip dhe në anglisht",
+          "Skedarë të rregullt, të dorëzuar te ju",
+        ],
+        goodFor:
+          "Sapo po filloni, po ribrandoheni, ose pamja juaj ndryshon me çdo dizajner.",
+        outcome:
+          "Një pamje e njëtrajtshme, që çdo postim, reklamë dhe tabelë të ndërtojë të njëjtën markë.",
+        faq: [
+          {
+            q: "Çfarë merr me një projekt brandingu?",
+            a: "Logon dhe variantet e saj, ngjyrat, shkrimet, një udhëzues të thjeshtë marke, shabllone për rrjetet sociale dhe skedarët e rregullt për çdo përdorim.",
+          },
+          {
+            q: "A mund ta rifreskoni logon që kemi?",
+            a: "Po. Nëse logoja juaj njihet tashmë, shpesh është më mirë ta rifreskojmë se ta ndërrojmë plotësisht. E vendosim bashkë pas analizës.",
+          },
+          {
+            q: "A punoni edhe për paketim dhe materiale të printuara?",
+            a: "Po: menu, fletëpalosje, kartëvizita, tabela dhe paketim, të gjitha në të njëjtën pamje me rrjetet sociale.",
+          },
+        ],
+      },
+      seo: {
+        name: "SEO dhe Google Business",
+        story: "SEO dhe Google",
+        short: "Që biznesi juaj të gjendet në Google dhe në Maps kur dikush afër jush kërkon atë që ofroni.",
+        seoTitle: "SEO dhe Google Business Profile për biznese lokale",
+        seoDescription:
+          "SEO lokal në Shqipëri dhe Kosovë: profil në Google Maps, vlerësime, website i shpejtë dhe artikuj që ju nxjerrin në kërkimet e klientëve tuaj.",
+        problem: "Kur kërkojmë veten në Google, dalin konkurrentët para nesh.",
+        intro:
+          "Kur dikush kërkon një restorant, një klinikë ose një dyqan afër tij, zgjedh nga ata që sheh të parët. Rregullojmë profilin tuaj në Google, website-in dhe përmbajtjen, që të jeni aty kur ju kërkojnë.",
+        deliverables: [
+          "Profil i plotë në Google Business: kategori, orare, foto dhe shërbime",
+          "Plan për më shumë vlerësime dhe përgjigje ndaj tyre",
+          "Kërkim fjalësh kyçe në shqip dhe anglisht",
+          "Rregullime teknike: shpejtësi, tituj, përshkrime dhe hartë e faqes",
+          "Artikuj dhe faqe për pyetjet që bëjnë klientët tuaj",
+          "Raport mujor: pozicionet, vizitat dhe telefonatat nga Google",
+        ],
+        goodFor:
+          "Klientët ju gjejnë kryesisht nga rekomandimet dhe doni që Google të sjellë më shumë.",
+        outcome:
+          "Më shumë telefonata, kërkesa për rrugë dhe vizita nga njerëz që kërkojnë pikërisht atë që ofroni.",
+        faq: [
+          {
+            q: "Çfarë është Google Business Profile?",
+            a: "Është profili i biznesit tuaj që shfaqet në Google Maps dhe pranë rezultateve të kërkimit, me orare, foto, vlerësime dhe butonin për telefonatë. Për bizneset lokale shpesh është vendi i parë ku ju gjejnë klientët.",
+          },
+          {
+            q: "Kur shihen rezultatet e SEO-së?",
+            a: "Ndryshimet në profilin e Google shpesh duken brenda disa javësh. Pozicionet e website-it në kërkim rriten më ngadalë, zakonisht gjatë disa muajve.",
+          },
+          {
+            q: "A garantoni vendin e parë në Google?",
+            a: "Jo, dhe askush nuk mund ta garantojë me ndershmëri. Punojmë për gjërat që ndikojnë renditjen dhe çdo muaj ju tregojmë si lëvizin pozicionet dhe telefonatat.",
+          },
+        ],
       },
     },
   },
@@ -608,14 +884,14 @@ const sq: Dictionary = {
 
   footer: {
     tagline: "Marketing dixhital për bizneset në Shqipëri dhe Kosovë.",
-    servicesTitle: "Shërbimet",
-    companyTitle: "Kompania",
-    contactTitle: "Kontakt",
-    privacy: "Privatësia",
+    servicesTitle: "Services",
+    companyTitle: "Company",
+    contactTitle: "Contact",
+    privacy: "Privacy",
     rights: "Të gjitha të drejtat e rezervuara.",
     registration: "NIPT",
     social: "Na ndiqni",
-    colophon: "Shkruar me Mona Sans. Fotografitë nga Unsplash.",
+    colophon: "Shkruar me Mona Sans.",
   },
 
   notFound: {

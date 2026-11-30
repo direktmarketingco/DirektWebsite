@@ -7,6 +7,14 @@
  */
 const en = {
   meta: {
+    // Page titles for search results.
+    pageTitles: {
+      services: "Digital marketing services",
+      packages: "Monthly marketing packages",
+      check: "Free marketing health check",
+      about: "About the Direkt Marketing agency",
+      contact: "Contact and free audit",
+    },
     siteTitle: "Direkt Marketing | Digital marketing agency for Albania and Kosovo",
     titleTemplate: "%s | Direkt Marketing",
     description:
@@ -15,6 +23,7 @@ const en = {
   },
 
   nav: {
+    homeTab: "Home",
     services: "Services",
     packages: "Packages",
     check: "Health check",
@@ -46,6 +55,13 @@ const en = {
       titleTail: "next customer.",
       carousel: { pause: "Pause photos", play: "Play photos", show: "Show photo {n}" },
       sub: "Social media, ads, content and websites for businesses in Albania and Kosovo. One team, clear numbers every month.",
+      story: {
+        name: "direkt",
+        segments: ["Logo animation", "From the box to the camera", "Ready to post"],
+        pause: "Pause video",
+        play: "Play video",
+        segment: "Part {n} of {total}",
+      },
     },
     channels: {
       label: "Channels we plan, run and report on",
@@ -83,9 +99,9 @@ const en = {
       ],
     },
     services: {
-      title: "Five services. One team that connects them.",
+      title: "Eight services. One team that connects them.",
       sub: "Pick one, or let us run the whole thing. Every service is measured against the same goal: more customers.",
-      indexLabel: "The five services",
+      indexLabel: "The eight services",
       more: "See everything included",
     },
     market: {
@@ -116,6 +132,8 @@ const en = {
     },
     process: {
       title: "Starting takes one conversation.",
+      opener: "Hi. I want more customers from Instagram.",
+      when: ["Day 1", "Week 1", "Every month"],
       steps: [
         {
           title: "Free audit",
@@ -200,7 +218,49 @@ const en = {
     faq: {
       title: "Questions before you start",
     },
+    stories: {
+      title: "Eight services. One team that connects them.",
+      sub: "Tap a circle to see how each service works, in three short frames.",
+      viewerLabel: "Service story: {name}",
+      close: "Close",
+      prev: "Previous frame",
+      next: "Next frame",
+      pause: "Pause",
+      play: "Resume",
+      problemLabel: "What we often hear",
+      includedLabel: "What we do",
+      outcomeLabel: "What you get",
+      open: "See the service",
+    },
+    formats: {
+      title: "The formats we produce every month.",
+      sub: "Reels, carousels and ads made for the phone, not for a presentation.",
+      example: "Example",
+      items: [
+        {
+          kind: "Reel",
+          caption: "A 15-second Reel: the product, the price and how to order, in the first three seconds.",
+        },
+        {
+          kind: "Carousel",
+          caption: "A five-page carousel: what the customer gets, with the price and a message button.",
+        },
+        {
+          kind: "Ad",
+          caption: "A WhatsApp message ad with one goal and a set daily budget.",
+        },
+      ],
+    },
+    studio: {
+      title: "From the box to the camera.",
+      sub: "We photograph and film your products for social media, in the format each platform needs.",
+      pause: "Pause video",
+      play: "Play video",
+    },
     final: {
+      chatName: "direkt",
+      chatStatus: "replies within one working day",
+      greeting: "Hi! Send us your Instagram or website and we will send back a short audit.",
       title: "Let's find your next customer.",
       sub: "Send us your Instagram or website. Within one working day you get a short audit with the three fixes we would make first.",
     },
@@ -214,10 +274,56 @@ const en = {
     goodForTitle: "A good fit if",
     outcomeTitle: "What you get",
     otherTitle: "Other services",
+    faqTitle: "Questions about this service",
+    otherSub: "Services work best together. Tap one to see it.",
     items: {
+      "digital-marketing": {
+        name: "Digital marketing",
+        story: "Digital marketing",
+        short: "One strategy for social media, ads, Google and your website, with a goal you can measure.",
+        seoTitle: "Digital marketing for businesses in Albania and Kosovo",
+        seoDescription:
+          "Digital marketing strategy for small and mid-size businesses: social media, Meta and Google ads, SEO and a monthly report with clear numbers.",
+        problem:
+          "We post, we boost now and then, we even have a website, but we don't know what actually brings customers.",
+        intro:
+          "Most businesses do not need more channels. They need one plan that connects them. We start from your goal, pick the channels worth paying for, and show you every month what each one brought in.",
+        deliverables: [
+          "A full audit of your online presence and your competitors",
+          "A 90-day strategy with a goal, a budget and chosen channels",
+          "The customer path: from a post or ad to a message, call or purchase",
+          "Tracking set up correctly on your website, social media and WhatsApp",
+          "Social media, ads, SEO and website coordinated as one",
+          "A monthly report in plain language and a call about next steps",
+        ],
+        goodFor:
+          "You do a bit of everything, but nobody holds the full picture and you cannot tell what works.",
+        outcome:
+          "A clear plan, channels that work together and one number you understand: what a new customer costs you.",
+        faq: [
+          {
+            q: "What does digital marketing include for a small business?",
+            a: "Everything that brings a customer from their phone to your door: social media, ads, your Google profile and your website. We plan them together so you never pay for channels that bring nothing.",
+          },
+          {
+            q: "When do the first results show?",
+            a: "Ads can bring messages in the first weeks, while social media and SEO build over months. The 90-day strategy writes down what we expect you to see and when.",
+          },
+          {
+            q: "Do I need every service?",
+            a: "No. After the audit we recommend only the channels that make sense for your business and budget. You can start with one and add more later.",
+          },
+        ],
+      },
       "social-media": {
         name: "Social media management",
+        story: "Social media",
         short: "A plan, content and community care for Instagram, Facebook and TikTok.",
+        seoTitle: "Social media management: Instagram, Facebook, TikTok",
+        seoDescription:
+          "We run your business's Instagram, Facebook and TikTok: a monthly plan, posts, short videos, replies to messages and a monthly report.",
+        problem:
+          "We post when we have time, followers are not growing and messages go unanswered.",
         intro:
           "We run your pages as part of your business, because they are. A monthly plan, content that looks like you, and replies that do not keep customers waiting.",
         deliverables: [
@@ -232,10 +338,30 @@ const en = {
           "You post irregularly, rely on templates, or have no time to answer messages.",
         outcome:
           "A page that looks active and trustworthy, and a steady flow of messages from people nearby.",
+        faq: [
+          {
+            q: "How many posts do you publish a month?",
+            a: "It depends on the package. The number of posts, videos and stories is written down in every package, and you approve the plan before anything goes live.",
+          },
+          {
+            q: "Who creates the content?",
+            a: "We plan, design and edit it. For real photos and videos of your business we organise shoots, so your page does not rely on stock photos.",
+          },
+          {
+            q: "Which platforms do you work on?",
+            a: "Mostly Instagram, Facebook and TikTok. We choose together where your customers are, and we do not push you onto platforms that bring you nothing.",
+          },
+        ],
       },
       "paid-ads": {
         name: "Paid ads",
+        story: "Paid ads",
         short: "Meta, Google and TikTok campaigns with one goal, a set budget and real tracking.",
+        seoTitle: "Facebook, Instagram, Google and TikTok ads",
+        seoDescription:
+          "Ad campaigns on Meta, Google and TikTok for businesses in Albania and Kosovo, with one clear goal, accurate tracking and a report on the cost of every result.",
+        problem:
+          "We have boosted posts and paid for it, but we have no idea whether a single customer came from it.",
         intro:
           "Boosting a post is not a strategy. We build campaigns around one goal at a time, track every message, call and sale we can, and move the budget to what works.",
         deliverables: [
@@ -250,10 +376,68 @@ const en = {
           "You are ready to put a monthly budget behind growth and want to know exactly what it returns.",
         outcome:
           "A predictable cost per message, call or sale, and a clear answer to the question: is it worth it?",
+        faq: [
+          {
+            q: "Is the ad budget included in the price?",
+            a: "No. You pay the ad budget directly to Meta, Google or TikTok. Our fee covers strategy, creative, setup and management, so every euro is visible in your own account.",
+          },
+          {
+            q: "How much should I spend on ads?",
+            a: "It depends on your goal and on what a customer is worth to your business. We propose a starting amount, test it, and raise it only when the numbers justify it.",
+          },
+          {
+            q: "What is the difference between Boost and a campaign?",
+            a: "Boost shows a post to more people. A campaign has a goal such as messages or calls, a chosen audience, several ad versions and tracking, so the budget goes to what brings customers.",
+          },
+        ],
+      },
+      "product-marketing": {
+        name: "Product marketing",
+        story: "Product marketing",
+        short: "Positioning, photos, video and launch campaigns that make your product stand out and sell.",
+        seoTitle: "Product marketing and new product launches",
+        seoDescription:
+          "We help businesses in Albania and Kosovo launch and sell products: positioning, product photography, video, product pages and ad campaigns.",
+        problem:
+          "We have a good product, but online it looks like everyone else's and people do not see why it is worth it.",
+        intro:
+          "A product sells when people quickly understand who it is for and why it is the best choice for them. We find that reason, show it with real photos and video, and take it to the right people with a launch plan.",
+        deliverables: [
+          "Positioning: who the product is for, what problem it solves and how it compares",
+          "The core message and copy for social media, ads and the product page",
+          "Product photos and short videos that show it in use",
+          "A product page or landing page for online sales",
+          "A launch plan with ads, posts and offers for the first weeks",
+          "Sales tracking and weekly campaign improvements",
+        ],
+        goodFor:
+          "You are launching a new product, selling online, or your product gets lost among competitors' offers.",
+        outcome:
+          "A product people understand in seconds, that looks trustworthy and has a clear plan to sell.",
+        faq: [
+          {
+            q: "How is product marketing different from ads?",
+            a: "Ads carry the message to people. Product marketing decides what that message is: who the product is for, why it is worth it and how to show it. Without that step even a large budget is spent badly.",
+          },
+          {
+            q: "Do you photograph and film the product yourselves?",
+            a: "Yes. We photograph and film your products in the formats each platform and your product page need.",
+          },
+          {
+            q: "Do you work with online shops?",
+            a: "Yes. We prepare the photos, copy and product pages for your online shop, and the campaigns that bring buyers to those pages.",
+          },
+        ],
       },
       "content-video": {
-        name: "Content and video production",
+        name: "Photo and video production",
+        story: "Photo and video",
         short: "Photo and video shoot days in your business, edited for every channel.",
+        seoTitle: "Photo and video production for social media and ads",
+        seoDescription:
+          "Photos and video for your business: on-site shoots, product photography, Reels and TikToks edited with subtitles, ready for social media and ads.",
+        problem:
+          "Our photos come from a phone or the internet and do not show how good the business really is.",
         intro:
           "Customers trust what looks real. We come to your business, shoot your space, products and people, and edit everything for social media, ads and your website.",
         deliverables: [
@@ -267,28 +451,30 @@ const en = {
         goodFor: "Your feed relies on stock photos, templates or AI images.",
         outcome:
           "Months of content that looks like your business, not like everyone else's.",
-      },
-      branding: {
-        name: "Branding and design",
-        short: "Logo, colors, type and templates that make you recognisable everywhere.",
-        intro:
-          "A brand is what people remember after they scroll past. We build simple identities that work on a shopfront, a menu and a vertical video.",
-        deliverables: [
-          "Logo and logo variations",
-          "Colors, type and a simple brand guide",
-          "Social media templates",
-          "Menus, flyers, signs and packaging",
-          "Brand voice: how you speak in Albanian and English",
-          "Organised files, handed over to you",
+        faq: [
+          {
+            q: "Where do the shoots happen?",
+            a: "Usually at your business, because customers want to see the real place. For products we can also shoot in a space with controlled light and background.",
+          },
+          {
+            q: "Do you use stock photos or AI images?",
+            a: "Not for your business. Customers trust what looks real, so we photograph and film your space, your products and your work.",
+          },
+          {
+            q: "Who owns the photos and videos?",
+            a: "You do. You receive a library of the edited photos and videos that you can use anywhere.",
+          },
         ],
-        goodFor:
-          "You are starting out, rebranding, or your look changes with every designer.",
-        outcome:
-          "One consistent look, so every post, ad and sign builds the same brand.",
       },
-      websites: {
-        name: "Websites and landing pages",
+      "web-design": {
+        name: "Web design and websites",
+        story: "Web design",
         short: "Fast websites and landing pages built to turn visits into enquiries.",
+        seoTitle: "Web design and websites for businesses in Albania",
+        seoDescription:
+          "We design and build fast, bilingual websites and landing pages made for phones and Google, that bring in calls and messages.",
+        problem:
+          "Our website is old, loads slowly on a phone and nobody contacts us through it.",
         intro:
           "Your ads and posts send people somewhere. We make sure that place loads fast, works on a phone, and makes it easy to call, message or book.",
         deliverables: [
@@ -303,6 +489,95 @@ const en = {
           "You have no website, an outdated one, or ads that send people to a page that does not convert.",
         outcome:
           "A site that answers questions quickly and turns visitors into calls, messages and bookings.",
+        faq: [
+          {
+            q: "How long does a website take?",
+            a: "It depends on the number of pages and the content. A landing page is ready sooner than a multi-page site. We write the exact timeline in the quote before we start.",
+          },
+          {
+            q: "Will my website show up on Google?",
+            a: "Every site is built with SEO basics: a title and description for each page, phone speed, a sitemap and a link to your Google profile. For more visits from search, see the SEO service.",
+          },
+          {
+            q: "Can I update it myself after handover?",
+            a: "Yes. At handover you get the access and the files, and we train you to change texts, photos and prices yourself.",
+          },
+        ],
+      },
+      branding: {
+        name: "Branding and visual identity",
+        story: "Branding",
+        short: "Logo, colors, type and templates that make you recognisable everywhere.",
+        seoTitle: "Branding, logo and visual identity for businesses",
+        seoDescription:
+          "We create logos, colors, type and templates for social media, menus and packaging, so your business is recognised instantly wherever it appears.",
+        problem:
+          "Our logo looks different everywhere and people do not recognise us from our posts.",
+        intro:
+          "A brand is what people remember after they scroll past. We build simple identities that work on a shopfront, a menu and a vertical video.",
+        deliverables: [
+          "Logo and logo variations",
+          "Colors, type and a simple brand guide",
+          "Social media templates",
+          "Menus, flyers, signs and packaging",
+          "Brand voice: how you speak in Albanian and English",
+          "Organised files, handed over to you",
+        ],
+        goodFor:
+          "You are starting out, rebranding, or your look changes with every designer.",
+        outcome:
+          "One consistent look, so every post, ad and sign builds the same brand.",
+        faq: [
+          {
+            q: "What do I get from a branding project?",
+            a: "Your logo and its variations, colors, type, a simple brand guide, social media templates and organised files for every use.",
+          },
+          {
+            q: "Can you refresh the logo we already have?",
+            a: "Yes. If people already know your logo, refreshing it is often better than replacing it. We decide together after the audit.",
+          },
+          {
+            q: "Do you also design packaging and print?",
+            a: "Yes: menus, flyers, business cards, signs and packaging, all in the same look as your social media.",
+          },
+        ],
+      },
+      seo: {
+        name: "SEO and Google Business",
+        story: "SEO and Google",
+        short: "So your business is found on Google and Maps when someone nearby searches for what you offer.",
+        seoTitle: "SEO and Google Business Profile for local businesses",
+        seoDescription:
+          "Local SEO in Albania and Kosovo: your Google Maps profile, reviews, a fast website and articles that put you in front of customers when they search.",
+        problem: "When we search for ourselves on Google, our competitors show up first.",
+        intro:
+          "When someone looks for a restaurant, a clinic or a shop near them, they choose from the ones they see first. We fix your Google profile, your website and your content, so you are there when people search.",
+        deliverables: [
+          "A complete Google Business Profile: categories, hours, photos and services",
+          "A plan for more reviews and for replying to them",
+          "Keyword research in Albanian and English",
+          "Technical fixes: speed, titles, descriptions and sitemap",
+          "Articles and pages that answer your customers' questions",
+          "A monthly report: rankings, visits and calls from Google",
+        ],
+        goodFor:
+          "Customers mostly find you through word of mouth and you want Google to bring more.",
+        outcome:
+          "More calls, direction requests and visits from people searching for exactly what you offer.",
+        faq: [
+          {
+            q: "What is a Google Business Profile?",
+            a: "It is your business profile that appears on Google Maps and next to search results, with hours, photos, reviews and a call button. For local businesses it is often the first place customers find you.",
+          },
+          {
+            q: "When do SEO results show?",
+            a: "Changes to your Google profile often show within a few weeks. Your website's search rankings grow more slowly, usually over several months.",
+          },
+          {
+            q: "Do you guarantee the first spot on Google?",
+            a: "No, and nobody can honestly guarantee it. We work on what affects rankings and show you every month how positions and calls are moving.",
+          },
+        ],
       },
     },
   },
@@ -616,7 +891,7 @@ const en = {
     rights: "All rights reserved.",
     registration: "Company registration",
     social: "Follow us",
-    colophon: "Set in Mona Sans. Photography from Unsplash.",
+    colophon: "Set in Mona Sans.",
   },
 
   notFound: {

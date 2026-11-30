@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Mona_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { hasLocale, locales, localeTags } from "@/i18n/config";
@@ -7,13 +7,18 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { site } from "@/content/site";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { SmoothScroll } from "@/components/motion/smooth-scroll";
 
-const mona = Mona_Sans({
-  subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-mona",
+/**
+ * Mona Sans variable (weight 200-900, width 75-125), self-hosted: no request to
+ * Google, faster first paint. The Latin file covers Albanian (ë, ç). SIL OFL 1.1.
+ */
+const mona = localFont({
+  src: "../fonts/mona-sans-latin-wdth.woff2",
+  weight: "200 900",
+  style: "normal",
   display: "swap",
+  variable: "--font-mona",
+  declarations: [{ prop: "font-stretch", value: "75% 125%" }],
 });
 
 export const dynamicParams = false;
@@ -36,10 +41,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f5f2" },
-    { media: "(prefers-color-scheme: dark)", color: "#14110f" },
-  ],
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
@@ -50,7 +53,6 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   return (
     <html lang={localeTags[lang].html} className={mona.variable}>
       <body className="min-h-dvh">
-        <SmoothScroll />
         <SiteHeader locale={lang} dict={dict} />
         <main id="main" tabIndex={-1} className="outline-none">
           {children}

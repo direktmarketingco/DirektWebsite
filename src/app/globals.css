@@ -1,76 +1,56 @@
 @import "tailwindcss";
-@import "lenis/dist/lenis.css";
 
 /*
-  DIREKT DESIGN TOKENS
-  --------------------
-  Color strategy: committed. Lightly warm paper and true black ink, one signal red that
-  floods whole frames (hero, final CTA) instead of sprinkling small accents.
-  Light by default; dark by system preference (tokens swap, art direction holds).
+  DIREKT DESIGN TOKENS (v2, social-app direction, see docs/DESIGN.md)
+  -------------------------------------------------------------------
+  White page, true black ink, one logo red used the way apps use it: for
+  "send", "new", "live" and the active state. Light only.
 
-  Shape rule: buttons and chips are full pills. Large frames use --radius-frame,
-  images and panels use --radius-card, inputs use --radius-field. Nothing else.
+  Shape rule by hierarchy: --radius-sm inputs and small media, --radius-md posts,
+  panels and bubbles, --radius-lg hero, story viewer and the red band, pills for
+  buttons, chips and the tab bar, circles for story rings and avatars.
 */
 :root {
-  --c-bg: oklch(0.975 0.004 75);
-  --c-surface: oklch(0.99 0.003 75);
-  --c-surface-2: oklch(0.94 0.006 75);
-  --c-ink: oklch(0.16 0.005 30);
-  --c-muted: oklch(0.43 0.01 60);
-  --c-line: oklch(0.86 0.006 70);
-  /* Signal red. Light text on it (AA 4.6:1); dark text on red would fail. */
-  --c-accent: oklch(0.555 0.22 27);
-  --c-accent-ink: oklch(0.5 0.19 27);
-  --c-on-accent: oklch(0.985 0.003 75);
-  --c-band: oklch(0.16 0.005 30);
-  --c-on-band: oklch(0.96 0.004 75);
-  --c-band-muted: oklch(0.72 0.008 70);
-  --c-band-line: oklch(0.31 0.008 60);
-  --c-danger: oklch(0.5 0.19 27);
-  --c-success: oklch(0.5 0.13 150);
-  --shadow-tint: 10 15% 12%;
+  --c-bg: #ffffff;
+  --c-surface: #ffffff;
+  --c-surface-2: #f4f2f2;
+  --c-ink: #000000;
+  --c-muted: #6a6464;
+  --c-line: #e6e2e2;
+  /* TODO(client): replace with the exact red from the logo file, then re-check contrast. */
+  --c-accent: #d7191f;
+  --c-accent-ink: #b5141a;
+  --c-on-accent: #ffffff;
+  --c-band: #000000;
+  --c-on-band: #ffffff;
+  --c-band-muted: #b8b1b1;
+  --c-band-line: #2e2a2a;
+  --c-danger: #b5141a;
+  --c-success: #1e8a4c;
+  --shadow-tint: 0 30% 8%;
 
-  --radius-frame: 32px;
-  --radius-card: 18px;
-  --radius-field: 12px;
-  --header-h: 72px;
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  /* v1 names, kept so older components still resolve. */
+  --radius-frame: var(--radius-lg);
+  --radius-card: var(--radius-md);
+  --radius-field: var(--radius-sm);
+  --header-h: 68px;
   --frame-gap: 12px;
-
-  --grain-opacity: 0.05;
+  --tabbar-h: 0px;
 
   color-scheme: light;
 }
 
 @media (width < 768px) {
   :root {
-    --radius-frame: 22px;
-    --radius-card: 14px;
-    --header-h: 64px;
+    --radius-lg: 22px;
+    --radius-md: 16px;
+    --header-h: 56px;
     --frame-gap: 8px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --c-bg: oklch(0.155 0.006 55);
-    --c-surface: oklch(0.19 0.007 55);
-    --c-surface-2: oklch(0.21 0.008 55);
-    --c-ink: oklch(0.95 0.004 75);
-    --c-muted: oklch(0.74 0.008 70);
-    --c-line: oklch(0.29 0.008 60);
-    --c-accent: oklch(0.555 0.22 27);
-    --c-accent-ink: oklch(0.69 0.18 25);
-    --c-on-accent: oklch(0.985 0.003 75);
-    --c-band: oklch(0.21 0.006 30);
-    --c-on-band: oklch(0.95 0.004 75);
-    --c-band-muted: oklch(0.74 0.008 70);
-    --c-band-line: oklch(0.33 0.008 60);
-    --c-danger: oklch(0.72 0.16 27);
-    --c-success: oklch(0.75 0.15 150);
-    --shadow-tint: 10 30% 2%;
-    --grain-opacity: 0.07;
-
-    color-scheme: dark;
+    /* Height reserved at the bottom of the page for the floating tab bar. */
+    --tabbar-h: calc(84px + env(safe-area-inset-bottom));
   }
 }
 
@@ -93,20 +73,24 @@
 
   --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
 
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
   --radius-frame: var(--radius-frame);
   --radius-card: var(--radius-card);
   --radius-field: var(--radius-field);
 
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 /* ---------- Layout ---------- */
 
-/* Page container: fluid with generous margins, capped for ultra-wide screens. */
+/* Page container: an app column, not a poster. */
 @utility page-x {
   width: 100%;
-  max-width: 1600px;
+  max-width: 1280px;
   margin-inline: auto;
   padding-inline: 20px;
   @media (width >= 768px) {
@@ -120,103 +104,108 @@
 /* Inset frame: a full-bleed block that sits inside the viewport with a small gap. */
 @utility frame {
   margin-inline: var(--frame-gap);
-  border-radius: var(--radius-frame);
+  border-radius: var(--radius-lg);
   overflow: clip;
   isolation: isolate;
 }
 
 /* Section rhythm. Use the size that fits the content; do not pad everything the same. */
 @utility section-y {
-  padding-block: 96px;
+  padding-block: 80px;
   @media (width >= 1024px) {
-    padding-block: 160px;
+    padding-block: 128px;
   }
 }
 @utility section-y-sm {
-  padding-block: 64px;
+  padding-block: 56px;
   @media (width >= 1024px) {
-    padding-block: 104px;
+    padding-block: 88px;
   }
 }
 
 /* ---------- Typography (Mona Sans variable: wdth 75-125, wght 200-900) ---------- */
 
 @utility type-display {
-  font-size: clamp(3rem, 1.1rem + 7.4vw, 9.25rem);
-  line-height: 0.9;
-  font-weight: 790;
-  font-stretch: 112%;
-  letter-spacing: -0.045em;
+  font-size: clamp(3rem, 1.2rem + 6.6vw, 8rem);
+  line-height: 0.92;
+  font-weight: 820;
+  font-stretch: 120%;
+  letter-spacing: -0.05em;
   text-wrap: balance;
 }
 @utility type-h1 {
-  font-size: clamp(2.75rem, 1.3rem + 5.4vw, 7rem);
-  line-height: 0.92;
-  font-weight: 770;
-  font-stretch: 110%;
-  letter-spacing: -0.04em;
+  font-size: clamp(2.5rem, 1.35rem + 4.6vw, 5.5rem);
+  line-height: 0.95;
+  font-weight: 800;
+  font-stretch: 118%;
+  letter-spacing: -0.045em;
   text-wrap: balance;
 }
 @utility type-h2 {
-  font-size: clamp(2.25rem, 1.25rem + 3.9vw, 5.25rem);
-  line-height: 0.95;
-  font-weight: 750;
-  font-stretch: 108%;
-  letter-spacing: -0.035em;
+  font-size: clamp(2rem, 1.3rem + 2.9vw, 4rem);
+  line-height: 1;
+  font-weight: 790;
+  font-stretch: 115%;
+  letter-spacing: -0.04em;
   text-wrap: balance;
 }
 @utility type-h3 {
-  font-size: clamp(1.4rem, 1.15rem + 0.9vw, 2rem);
-  line-height: 1.1;
-  font-weight: 680;
-  font-stretch: 104%;
+  font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.875rem);
+  line-height: 1.15;
+  font-weight: 720;
+  font-stretch: 108%;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
-/* Paragraph-sized statement type, Locomotive-style. */
+/* Paragraph-sized statement type. */
 @utility type-statement {
-  font-size: clamp(1.75rem, 1.05rem + 2.7vw, 3.75rem);
-  line-height: 1.08;
-  font-weight: 560;
-  font-stretch: 100%;
-  letter-spacing: -0.028em;
+  font-size: clamp(1.5rem, 1.1rem + 1.7vw, 2.5rem);
+  line-height: 1.12;
+  font-weight: 620;
+  font-stretch: 104%;
+  letter-spacing: -0.025em;
   text-wrap: pretty;
 }
-/* Narrow, tall list type for big typographic lists. */
+/* Narrow, tall list type (kept for v1 components). */
 @utility type-condensed {
-  font-size: clamp(2.75rem, 0.9rem + 7.2vw, 8.75rem);
-  line-height: 0.86;
+  font-size: clamp(2.5rem, 1rem + 5.6vw, 6.5rem);
+  line-height: 0.88;
   font-weight: 760;
   font-stretch: 75%;
   letter-spacing: -0.02em;
 }
 @utility type-lead {
-  font-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+  font-size: clamp(1.125rem, 1.02rem + 0.4vw, 1.375rem);
   line-height: 1.45;
   font-weight: 450;
   text-wrap: pretty;
 }
 @utility type-small {
   font-size: 0.9375rem;
-  line-height: 1.5;
+  line-height: 1.45;
 }
+/* Rare. Sentence-case small label, never uppercase. */
 @utility type-label {
-  font-size: 0.75rem;
-  line-height: 1.2;
-  font-weight: 650;
-  font-stretch: 112%;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  font-weight: 620;
 }
 @utility type-num {
   font-variant-numeric: tabular-nums lining-nums;
   font-feature-settings: "tnum" 1, "lnum" 1;
 }
 
+/* The only shadow: for things that float above the page (tab bar, menus, story viewer). */
+@utility shadow-float {
+  box-shadow:
+    0 1px 2px hsl(var(--shadow-tint) / 0.06),
+    0 14px 36px -14px hsl(var(--shadow-tint) / 0.3);
+}
+/* v1 name, same shadow. */
 @utility shadow-soft {
   box-shadow:
     0 1px 2px hsl(var(--shadow-tint) / 0.06),
-    0 18px 40px -18px hsl(var(--shadow-tint) / 0.22);
+    0 14px 36px -14px hsl(var(--shadow-tint) / 0.3);
 }
 
 /* ---------- Base ---------- */
@@ -233,8 +222,7 @@
     background: var(--c-bg);
     color: var(--c-ink);
     font-family: var(--font-sans);
-    /* Body grows with the screen: 16px on phones to 19px on wide desktops. */
-    font-size: clamp(1rem, 0.93rem + 0.28vw, 1.1875rem);
+    font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
     line-height: 1.55;
     font-weight: 430;
     font-stretch: 100%;
@@ -242,6 +230,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    padding-bottom: var(--tabbar-h);
   }
 
   h1,
@@ -261,33 +250,15 @@
     outline-offset: 3px;
     border-radius: 4px;
   }
-
-  @media (prefers-color-scheme: dark) {
-    img,
-    video {
-      filter: brightness(0.92);
-    }
-  }
-}
-
-/* Film grain over everything: keeps flat color fields from looking synthetic. */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: var(--grain-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* ---------- Motion helpers ---------- */
 
-/* Scroll-driven reveal. Browsers without support simply show the content. */
+/* Scroll-driven reveal. At most two per page. Browsers without support show the content. */
 @keyframes reveal-up {
   from {
     opacity: 0;
-    transform: translateY(32px);
+    transform: translateY(24px);
   }
 }
 @supports (animation-timeline: view()) {
@@ -323,13 +294,23 @@ body::after {
   animation-play-state: paused;
 }
 
+/* Story progress segment (hero story player). */
+@keyframes segment-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 /* Native accordion (FAQ). Content height animates where supported. */
 details.faq::details-content {
   block-size: 0;
   overflow-y: clip;
   transition:
-    block-size 420ms var(--ease-out-expo),
-    content-visibility 420ms allow-discrete;
+    block-size 300ms var(--ease-out),
+    content-visibility 300ms allow-discrete;
 }
 details.faq[open]::details-content {
   block-size: auto;
@@ -341,7 +322,7 @@ details.faq summary::-webkit-details-marker {
   display: none;
 }
 
-/* Horizontal scroll rails without a visible scrollbar. */
+/* Horizontal scroll rails (story circles, service rail) without a visible scrollbar. */
 .rail {
   scrollbar-width: none;
   scroll-snap-type: x mandatory;
@@ -360,5 +341,12 @@ details.faq summary::-webkit-details-marker {
   }
   details.faq::details-content {
     transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

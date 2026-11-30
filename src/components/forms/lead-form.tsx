@@ -248,12 +248,12 @@ export function LeadForm({
         </p>
       ) : null}
 
-      <div className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-8 flex flex-col gap-4">
         <button
           type="submit"
           disabled={pending}
-          className={`group inline-flex h-14 items-center justify-center gap-3 rounded-full px-8 text-[1.0625rem] font-[660] transition-[background-color,color,transform] duration-300 ease-[var(--ease-out-expo)] active:scale-[0.98] disabled:opacity-70 md:h-16 ${
-            band ? "bg-on-band text-band hover:bg-accent hover:text-on-accent" : "bg-ink text-bg hover:bg-accent hover:text-on-accent"
+          className={`group inline-flex h-14 w-full items-center justify-center gap-3 rounded-full px-8 text-[1.0625rem] font-[660] whitespace-nowrap transition-[background-color,color,transform] duration-200 ease-[var(--ease-out)] active:scale-[0.97] disabled:opacity-70 ${
+            band ? "bg-on-band text-band hover:bg-bg/90" : "bg-accent text-on-accent hover:bg-accent-ink"
           }`}
         >
           <span>{pending ? copy.sending : copy.submit}</span>
@@ -263,9 +263,7 @@ export function LeadForm({
               <span className="size-1.5 animate-pulse rounded-full bg-current [animation-delay:150ms]" />
               <span className="size-1.5 animate-pulse rounded-full bg-current [animation-delay:300ms]" />
             </span>
-          ) : (
-            <ArrowSwap />
-          )}
+          ) : null}
         </button>
         <p className={`max-w-[34ch] text-[0.875rem] leading-snug ${muted}`}>
           {copy.privacyBefore}
