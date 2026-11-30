@@ -1,8 +1,7 @@
 """Render Direkt Marketing brand mockups (HTML -> PNG -> WebP) with headless Chrome.
 
-Usage (from the repo root):  python3 scripts/mockups/build.py public/mockups
-Needs: pip install playwright pillow, and Chrome/Chromium (set CHROME to its path).
-The laptop mockup uses site-shot.png in this folder: a 1440x900 screenshot of the homepage.
+Usage (from the repo root):  python3 scripts/mockups/build.py public/mockups [name ...]
+Needs: pip install playwright pillow, and Chrome (set CHROME to its path).
 """
 import asyncio, os, pathlib, shutil, sys
 from playwright.async_api import async_playwright
@@ -193,6 +192,57 @@ def swatches(x, y):
     items = "".join(f'<div style="display:flex;flex-direction:column;gap:8px;font-size:13px;font-weight:600"><div class="shadow" style="width:110px;height:110px;border-radius:14px;background:{c}"></div>{c}</div>' for c in [RED, RED2, INK])
     return f'<div style="position:absolute;left:{x}px;top:{y}px;display:flex;gap:18px">{items}</div>'
 
+
+def bottle(w=150, label="AMBËR"):
+    h = int(w * 1.3)
+    return f"""<div style="position:relative;width:{w}px;height:{h + w*0.5}px;margin:0 auto">
+<div style="position:absolute;left:50%;top:0;width:{w*0.38}px;height:{w*0.3}px;margin-left:-{w*0.19}px;border-radius:{w*0.05}px;background:linear-gradient(90deg,#2a2626,#5a5454 45%,#1b1919)"></div>
+<div style="position:absolute;left:50%;top:{w*0.28}px;width:{w*0.22}px;height:{w*0.14}px;margin-left:-{w*0.11}px;background:linear-gradient(90deg,#d8c7a7,#f3e6cc 50%,#c9b48e)"></div>
+<div style="position:absolute;left:0;right:0;top:{w*0.4}px;height:{h}px;border-radius:{w*0.12}px;background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(255,255,255,.15) 40%),linear-gradient(180deg,#f6c27a,#d98a2b 60%,#a85d14);box-shadow:inset 0 0 0 2px rgba(255,255,255,.5),0 24px 40px -18px rgba(60,30,0,.5)">
+ <div style="position:absolute;left:12%;right:12%;top:38%;padding:{w*0.05}px 0;background:rgba(255,255,255,.92);border-radius:4px;text-align:center;font-size:{w*0.09}px;font-weight:800;letter-spacing:.18em;color:#3a2410">{label}</div>
+ <div style="position:absolute;left:14%;top:6%;width:{w*0.08}px;height:70%;border-radius:99px;background:rgba(255,255,255,.55)"></div>
+</div></div>"""
+
+BIZ_HEAD = f"""<div class="bar"><div class="av" style="background:#3a2410;border:0;color:#f6c27a;font-weight:800;font-size:15px">A</div><b>biznesijuaj</b><span class="muted" style="margin-left:auto">•••</span></div>"""
+
+def screen_reel():
+    return f"""<div style="position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 40%,#3a2a22,#120d0b 70%);color:#fff">
+<div style="position:absolute;top:58px;left:14px;right:14px;height:3px;border-radius:3px;background:rgba(255,255,255,.3)"><div style="width:22%;height:100%;border-radius:3px;background:#fff"></div></div>
+<div style="position:absolute;top:72px;left:14px;display:flex;align-items:center;gap:8px;font-size:14px"><div class="av" style="width:30px;height:30px;background:#f6c27a;border:0;color:#3a2410;font-weight:800">A</div><b>biznesijuaj</b><span style="opacity:.7">· Reel</span></div>
+<div style="position:absolute;top:150px;left:0;right:0">{bottle(150)}</div>
+<div style="position:absolute;left:18px;right:70px;bottom:118px" class="disp"><div style="font-size:34px">Ambër 50 ml</div><div style="font-size:52px;color:#f6c27a">39 €</div></div>
+<div style="position:absolute;left:18px;bottom:62px;display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:99px;background:{RED};font-weight:700;font-size:15px">Porosit në DM</div>
+<div style="position:absolute;right:14px;bottom:120px;display:flex;flex-direction:column;gap:18px">{''.join('<div style="width:36px;height:36px;border-radius:50%;border:2px solid rgba(255,255,255,.85)"></div>' for _ in range(3))}</div>
+<div style="position:absolute;left:18px;bottom:24px;font-size:13px;opacity:.75">00:03 / 00:15 · Produkti, çmimi, porosia</div>
+</div>"""
+
+def screen_offer_carousel():
+    items = "".join(f'<div style="display:flex;align-items:center;gap:10px;font-size:15px;padding:7px 0;border-top:1px solid {LINE}"><span style="width:8px;height:8px;border-radius:50%;background:{RED}"></span>{t}</div>' for t in ["Parfum Ambër 50 ml","Kuti dhuratë me kartë","Dërgesë brenda 24 orësh"])
+    return BIZ_HEAD + f"""
+<div style="height:350px;background:#FBF6EF;padding:20px 22px;display:flex;flex-direction:column;border-top:1px solid {LINE};border-bottom:1px solid {LINE};position:relative">
+  <span class="chip" style="position:absolute;right:16px;top:14px;background:#fff">2/5</span>
+  <div style="font-size:24px;font-weight:800;font-stretch:115%;letter-spacing:-.03em">Çfarë merrni</div>
+  <div style="margin-top:10px">{items}</div>
+  <div style="margin-top:auto;display:flex;align-items:center;justify-content:space-between">
+    <div class="disp" style="font-size:44px">39 €</div>
+    <div class="btn" style="height:42px;padding:0 18px">Dërgo mesazh</div>
+  </div>
+</div>
+<div class="dots"><span></span><span class="on"></span><span></span><span></span><span></span></div>
+<div style="padding:4px 16px;font-size:14.5px;line-height:1.4"><b>biznesijuaj</b> Rrëshqisni: çmimi dhe si porositni janë në faqen 2.</div>"""
+
+def screen_wa_ad():
+    return f"""<div class="bar"><div class="av" style="background:#3a2410;border:0;color:#f6c27a;font-weight:800;font-size:15px">A</div><div style="display:flex;flex-direction:column;line-height:1.15"><b>biznesijuaj</b><span class="muted" style="font-size:12.5px">Sponsorizuar</span></div></div>
+<div style="padding:4px 16px 12px;font-size:14.5px;line-height:1.4">Dhuratë që mbahet mend. Na shkruani dhe ua përgatisim sot.</div>
+<div style="height:300px;background:radial-gradient(80% 70% at 50% 40%,#FFF3E2,#F1DDBF);display:flex;align-items:center;justify-content:center">{bottle(120)}</div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:{S2}">
+  <div style="font-size:13px;line-height:1.25"><span class="muted">WhatsApp</span><br><b>Na shkruani për porosi</b></div>
+  <div class="btn" style="height:38px;padding:0 16px;font-size:13.5px;white-space:nowrap;background:{INK}">Dërgo mesazh</div>
+</div>"""
+
+def note(x, y, title, value):
+    return f'<div class="shadow" style="position:absolute;left:{x}px;top:{y}px;background:#fff;border-radius:20px;padding:20px 26px;min-width:300px"><div class="muted" style="font-size:20px">{title}</div><div style="font-size:34px;font-weight:800;font-stretch:112%;letter-spacing:-.02em;margin-top:2px">{value}</div></div>'
+
 SCENES = {
     # 4:5 feed and service visuals (1200x1500)
     "mock-social": (1200, 1500, "", phone(screen_post(), 420, 380, -4, 1.42)),
@@ -204,6 +254,9 @@ SCENES = {
     "mock-product": (1200, 1500, "", box(600, 700, 1.35) + card(True, 640, 1090, 8, 340)),
     "mock-report": (1200, 1500, "", report(330, 240, -3, 560)),
     "mock-flyer": (1200, 1500, "", flyer(250, 300, -6, 380) + flyer(600, 380, 5, 380)),
+    "fmt-reel": (1200, 1500, "", phone(screen_reel(), 420, 380, -3, 1.42)),
+    "fmt-carousel": (1200, 1500, "", phone(screen_offer_carousel(), 420, 380, 2, 1.42)),
+    "fmt-ad": (1200, 1500, "", phone(screen_wa_ad(), 470, 400, -2, 1.32) + note(40, 330, "Qëllimi i fushatës", "Mesazhe në WhatsApp") + note(60, 1080, "Buxheti ditor", "5 € në ditë")),
     "mock-web": (1200, 1500, "", laptop(100, 420, 1000) + phone(screen_post(), 830, 560, 0, 0.62)),
     # 16:9 hero segments (1920x1080), objects kept in the upper middle
     "hero-box": (1920, 1080, "hero", box(960, 330, 1.15) + card(False, 1230, 300, 12, 330) + card(True, 400, 330, -10, 330)),
@@ -213,7 +266,10 @@ SCENES = {
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CHROME)
+        only = set(sys.argv[2:])
         for name, (w, h, cls, body) in SCENES.items():
+            if only and name not in only:
+                continue
             html = HERE / f"{name}.html"
             html.write_text(f"<!doctype html><html><head><meta charset='utf-8'>{BASE}</head><body><div class='scene {cls}'><div class='floor'></div>{body}</div></body></html>")
             pg = await b.new_page(viewport={"width": w, "height": h}, device_scale_factor=1.5 if w > 1500 else 1.34)
@@ -230,4 +286,5 @@ async def main():
             print(name, im.size, (OUT / f"{name}.webp").stat().st_size // 1024, "KB")
         await b.close()
 
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())

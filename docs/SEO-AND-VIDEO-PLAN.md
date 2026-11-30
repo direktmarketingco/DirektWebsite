@@ -41,7 +41,9 @@ footage (no AI or 3D), slow camera movement, 6 to 10 seconds, muted. Sources wit
 commercial licences: Pexels, Mixkit, Coverr, Pixabay. Keep the source URL for each file.
 
 Until a clip exists, each slot shows a Direkt-branded mockup rendered from code
-(`public/mockups`), so the site is complete without them.
+(`public/mockups`), so the site is complete without them. Hero frames 2 and 3 and the black
+studio band already play Direkt-branded animations rendered from code (`scripts/mockups/anim.py`,
+files in `public/videos`); a real stock clip can replace the studio band one.
 
 | Page | Slot (videos.ts key) | What to find | Search terms | Save as |
 |---|---|---|---|---|

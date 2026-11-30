@@ -4,6 +4,7 @@ import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/metadata";
 import { localePath, paths } from "@/lib/routes";
 import { posts } from "@/content/blog";
+import { serviceSlugs } from "@/content/services";
 import { format } from "@/lib/format";
 import { Avatar } from "@/components/ui/logo";
 import { Photo } from "@/components/ui/photo";
@@ -20,12 +21,26 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-/** The blog as a feed of posts. Job: answer the questions owners search for. */
+/**
+ * The blog as a magazine front page: the latest article large on the left,
+ * the others stacked on the right, then topics that lead to the services.
+ * Job: answer the questions owners search for, and keep them reading.
+ */
 export default async function BlogPage() {
   const locale = await getLocale();
   const dict = await getDictionary(locale);
   const t = dict.blog;
   const dateFormat = new Intl.DateTimeFormat(locale === "sq" ? "sq-AL" : "en-GB", { dateStyle: "long" });
+  const [first, ...rest] = posts;
+
+  const meta = (published: string, minutes: number) => (
+    <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[0.875rem] text-muted">
+      <Avatar className="size-7" />
+      <strong className="font-[650] text-ink">direkt</strong>
+      <time dateTime={published}>{dateFormat.format(new Date(published))}</time>
+      <span>{format(t.read, { n: minutes })}</span>
+    </p>
+  );
 
   return (
     <>
@@ -35,47 +50,79 @@ export default async function BlogPage() {
       </header>
 
       <section aria-label={t.title} className="page-x pb-16 md:pb-24">
-        <ul className="mx-auto flex max-w-[40rem] flex-col gap-6">
-          {posts.map((post, i) => {
-            const c = post.content[locale];
-            const href = localePath(locale, paths.post(post.slug));
-            return (
-              <li key={post.slug}>
-                <article className="overflow-hidden rounded-[var(--radius-md)] border border-line">
-                  <header className="flex items-center gap-2.5 px-4 py-3 text-[0.875rem]">
-                    <Avatar className="size-8" />
-                    <strong className="font-[650]">direkt</strong>
-                    <time dateTime={post.published} className="text-muted">
-                      {dateFormat.format(new Date(post.published))}
-                    </time>
-                    <span className="ml-auto text-muted">{format(t.read, { n: post.readMinutes })}</span>
-                  </header>
-                  <Link href={href} className="group block">
-                    <Photo
-                      name={post.media}
-                      locale={locale}
-                      className="aspect-square"
-                      sizes="(min-width: 768px) 640px, 100vw"
-                    />
-                    <div className="px-4 py-5 md:px-5">
-                      {i === 0 ? (
-                        <h2 className="type-h3 group-hover:text-accent-ink">{c.title}</h2>
-                      ) : (
-                        <h2 className="text-[1.25rem] leading-tight font-[720] tracking-[-0.015em] [font-stretch:106%] group-hover:text-accent-ink">
-                          {c.title}
-                        </h2>
-                      )}
-                      <p className="mt-2 text-[1rem] leading-snug text-muted">{c.excerpt}</p>
-                      <span className="mt-4 inline-block font-[620] underline decoration-1 underline-offset-[5px]">
-                        {t.more}
-                      </span>
-                    </div>
-                  </Link>
-                </article>
-              </li>
-            );
-          })}
-        </ul>
+        <div className="grid grid-cols-12 gap-x-6 gap-y-10">
+          {first ? (
+            <article className="col-span-12 lg:col-span-7">
+              <Link href={localePath(locale, paths.post(first.slug))} className="group block">
+                <div className="relative">
+                  <Photo
+                    name={first.media}
+                    locale={locale}
+                    sizes="(min-width: 1024px) 58vw, 100vw"
+                    className="aspect-[4/3] rounded-[var(--radius-lg)]"
+                    imgClassName="transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-[1.03]"
+                    eager
+                  />
+                  <span className="absolute top-4 left-4 rounded-full bg-accent px-3 py-1 text-[0.8125rem] font-[650] text-on-accent">
+                    {t.featured}
+                  </span>
+                </div>
+                <div className="mt-5">
+                  {meta(first.published, first.readMinutes)}
+                  <h2 className="mt-3 text-[clamp(1.75rem,1.3rem+1.8vw,2.75rem)] leading-[1.04] font-[800] tracking-[-0.035em] [font-stretch:114%] text-balance group-hover:text-accent-ink">
+                    {first.content[locale].title}
+                  </h2>
+                  <p className="type-lead mt-3 max-w-[52ch] text-muted">{first.content[locale].excerpt}</p>
+                  <span className="mt-4 inline-block font-[620] underline decoration-1 underline-offset-[5px]">{t.more}</span>
+                </div>
+              </Link>
+            </article>
+          ) : null}
+
+          <div className="col-span-12 flex flex-col gap-8 lg:col-span-5">
+            {rest.map((post) => (
+              <article key={post.slug} className="border-t border-line pt-6">
+                <Link
+                  href={localePath(locale, paths.post(post.slug))}
+                  className="group grid grid-cols-[minmax(0,1fr)_112px] gap-5 sm:grid-cols-[minmax(0,1fr)_160px]"
+                >
+                  <div>
+                    {meta(post.published, post.readMinutes)}
+                    <h2 className="mt-2.5 text-[1.375rem] leading-[1.12] font-[740] tracking-[-0.02em] [font-stretch:108%] group-hover:text-accent-ink">
+                      {post.content[locale].title}
+                    </h2>
+                    <p className="mt-2 text-[0.9375rem] leading-snug text-muted">{post.content[locale].excerpt}</p>
+                  </div>
+                  <Photo
+                    name={post.media}
+                    locale={locale}
+                    sizes="160px"
+                    className="aspect-[4/5] rounded-[var(--radius-md)]"
+                    imgClassName="transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-[1.04]"
+                  />
+                </Link>
+              </article>
+            ))}
+
+            <nav aria-labelledby="topics-title" className="rounded-[var(--radius-md)] bg-surface-2 p-6">
+              <h2 id="topics-title" className="text-[1rem] font-[700]">
+                {t.topicsTitle}
+              </h2>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {serviceSlugs.map((slug) => (
+                  <li key={slug}>
+                    <Link
+                      href={localePath(locale, paths.service(slug))}
+                      className="inline-flex h-10 items-center rounded-full border border-line bg-bg px-4 text-[0.9375rem] font-[600] transition-colors hover:border-accent hover:text-accent-ink"
+                    >
+                      {dict.services.items[slug].story}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+        </div>
       </section>
 
       <FinalCta locale={locale} dict={dict} source="blog" />

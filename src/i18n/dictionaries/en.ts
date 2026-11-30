@@ -110,20 +110,24 @@ const en = {
     market: {
       title: "Your customers are already on their phones.",
       sub: "How many people social ads can reach today, according to DataReportal.",
+      lockTitle: "Market notifications",
       stats: [
         {
+          app: "Instagram · Albania",
           value: "1.35M",
           label: "people in Albania can be reached with Instagram ads",
           source: "DataReportal, Digital 2026: Albania (October 2025 data)",
           href: "https://datareportal.com/reports/digital-2026-albania",
         },
         {
+          app: "TikTok · Albania",
           value: "1.23M",
           label: "adults in Albania can be reached with TikTok ads",
           source: "DataReportal, Digital 2026: Albania (October 2025 data)",
           href: "https://datareportal.com/reports/digital-2026-albania",
         },
         {
+          app: "Facebook · Kosovo",
           value: "855K",
           label: "people in Kosovo can be reached with Facebook ads",
           source: "DataReportal, Digital 2026: Kosovo (October 2025 data)",
@@ -857,6 +861,27 @@ const en = {
       whatsappText:
         "Hello Direkt! I took the marketing health check and scored {score}/100. I would like the free audit.",
     },
+    guide: {
+      areasTitle: "What we check",
+      areasSub: "Ten questions in three areas. Every yes is worth 10 points.",
+      points: "{n} points",
+      scaleTitle: "How to read your score",
+      scaleSub: "A score from 0 to 100 puts you in one of three levels.",
+      getTitle: "What you get at the end",
+      get: [
+        "Your score out of 100 and the points for each area",
+        "Up to five concrete fixes, based on your answers",
+        "Advice that fits your type of business and your goal",
+        "If you want, a free audit from our team on WhatsApp or email",
+      ],
+      faqTitle: "Questions about the check",
+      faq: [
+        { q: "Is it really free?", a: "Yes. You see your score on screen straight away, with no payment and no obligation." },
+        { q: "Do I need to give my email?", a: "No. Contact details are only needed if you want our team to send you the free audit." },
+        { q: "What happens to my answers?", a: "Your answers stay in your browser. They only reach us if you fill in the form for the free audit." },
+        { q: "How often should I take it?", a: "Once every three months is enough to see whether your changes are working." },
+      ],
+    },
     privacyNote: "Your answers stay in your browser unless you send them to us.",
   },
 
@@ -868,6 +893,8 @@ const en = {
     relatedTitle: "Want us to do it for you?",
     relatedCta: "See the service",
     more: "Read the article",
+    topicsTitle: "Topics",
+    featured: "Latest",
     others: "More articles",
   },
 

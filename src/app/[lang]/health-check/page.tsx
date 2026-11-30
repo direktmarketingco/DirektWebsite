@@ -5,6 +5,9 @@ import { localePath, paths } from "@/lib/routes";
 import { CheckIntro } from "@/components/check/check-intro";
 import { HealthCheck } from "@/components/check/health-check";
 import { isAnswer } from "@/components/check/quiz-model";
+import { CheckGuide } from "@/components/check/check-guide";
+import { Faq } from "@/components/sections/faq";
+import { FinalCta } from "@/components/sections/final-cta";
 
 const QUIZ_ID = "check-quiz";
 
@@ -41,6 +44,9 @@ export default async function HealthCheckPage({
         privacyHref={localePath(locale, paths.privacy)}
         labels={{ region: dict.nav.check, whatsapp: dict.cta.whatsapp }}
       />
+      <CheckGuide locale={locale} dict={dict} />
+      <Faq locale={locale} dict={dict} items={dict.check.guide.faq} title={dict.check.guide.faqTitle} />
+      <FinalCta locale={locale} dict={dict} source="check-page" />
     </>
   );
 }

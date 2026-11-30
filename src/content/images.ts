@@ -27,8 +27,9 @@ export const imageKeys = [
   "mockProduct",
   "mockReport",
   "mockWeb",
-  "heroBox",
-  "heroPhones",
+  "fmtReel",
+  "fmtCarousel",
+  "fmtAd",
 ] as const;
 
 export type ImageKey = (typeof imageKeys)[number];
@@ -152,24 +153,37 @@ export const images: Record<ImageKey, SiteImage> = {
       sq: "Website-i i Direkt Marketing në një laptop dhe në një telefon.",
     },
   },
-  // Direkt-branded mockup, rendered from code (no stock, no people).
-  heroBox: {
-    src: "/mockups/hero-box.webp",
-    width: 1920,
-    height: 1080,
+  // Feed post mockup matching its caption; "biznesijuaj" is an illustrative account.
+  fmtReel: {
+    src: "/mockups/fmt-reel.webp",
+    width: 1200,
+    height: 1500,
     alt: {
-      en: "A Direkt Marketing branded box between two business cards.",
-      sq: "Një kuti me markën Direkt Marketing mes dy kartëvizitash.",
+      en: "A Reel on a phone: a perfume bottle with its name, price 39 euro and an order in DM button.",
+      sq: "Një Reel në telefon: një shishe parfumi me emrin, çmimin 39 € dhe butonin Porosit në DM.",
     },
+    position: "50% 42%",
   },
-  // Direkt-branded mockup, rendered from code (no stock, no people).
-  heroPhones: {
-    src: "/mockups/hero-phones.webp",
-    width: 1920,
-    height: 1080,
+  // Feed post mockup matching its caption; "biznesijuaj" is an illustrative account.
+  fmtCarousel: {
+    src: "/mockups/fmt-carousel.webp",
+    width: 1200,
+    height: 1500,
     alt: {
-      en: "Three phones showing a Direkt ad, post and carousel.",
-      sq: "Tre telefona me një reklamë, një postim dhe një karusel të Direkt.",
+      en: "A carousel slide on a phone listing what the customer gets, the price and a send message button.",
+      sq: "Një faqe karuseli në telefon me çfarë merr klienti, çmimin dhe butonin për mesazh.",
     },
+    position: "50% 42%",
+  },
+  // Feed post mockup matching its caption; "biznesijuaj" is an illustrative account.
+  fmtAd: {
+    src: "/mockups/fmt-ad.webp",
+    width: 1200,
+    height: 1500,
+    alt: {
+      en: "A sponsored post on a phone with a WhatsApp message button, next to notes for the campaign goal and the daily budget.",
+      sq: "Një postim i sponsorizuar në telefon me butonin për mesazh në WhatsApp, pranë shënimeve për qëllimin dhe buxhetin ditor.",
+    },
+    position: "50% 42%",
   },
 };

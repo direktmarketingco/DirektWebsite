@@ -9,8 +9,8 @@ const media: VideoKey[] = ["formatReel", "formatCarousel", "formatAd"];
 const offsets = ["md:mt-0", "md:mt-16", "md:mt-6"];
 
 /**
- * Example posts. Job: show what "content" means in practice. Every post is
- * labelled as an example: no invented clients, likes or results.
+ * The formats Direkt produces, each drawn as it looks on a phone. The account
+ * is the illustrative "biznesijuaj" (your business): no invented clients, likes or results.
  */
 export function FormatsFeed({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const t = dict.home.formats;
@@ -35,9 +35,6 @@ export function FormatsFeed({ locale, dict }: { locale: Locale; dict: Dictionary
                     <strong className="font-[650]">direkt</strong>
                     <span className="text-muted">{item.kind}</span>
                   </p>
-                  <span className="rounded-full bg-surface-2 px-2.5 py-1 text-[0.75rem] font-[640]">
-                    {t.example}
-                  </span>
                 </header>
                 <VideoSlot
                   name={media[i]}

@@ -57,22 +57,24 @@ export const videos: Record<VideoKey, SiteVideo> = {
     source: { url: "client", licence: "Owned by Direkt Marketing" },
   },
   heroUnboxing: {
-    mp4: null,
+    mp4: "/videos/hero-box.mp4",
+    poster: "/videos/hero-box.jpg",
+    source: { url: "scripts/mockups/anim.py", licence: "Direkt-branded animation, rendered from code" },
     description: {
       sq: "Një kuti e hapur me materiale marketingu, e filmuar nga afër nën dritën e studios.",
       en: "An open box of marketing material, filmed close up under studio light.",
     },
     brief: "No people. Slow push-in on an opened shipping box with printed material inside, studio light.",
-    fallback: "heroBox",
   },
   heroCamera: {
-    mp4: null,
+    mp4: "/videos/hero-phones.mp4",
+    poster: "/videos/hero-phones.jpg",
+    source: { url: "scripts/mockups/anim.py", licence: "Direkt-branded animation, rendered from code" },
     description: {
       sq: "Një kamerë mbi trekëmbësh filmon një produkt mbi tavolinë.",
       en: "A camera on a tripod films a product on a table.",
     },
     brief: "No people. Camera on a tripod recording a product on a table, viewfinder visible, shallow depth of field.",
-    fallback: "heroPhones",
   },
   formatReel: {
     mp4: null,
@@ -81,7 +83,7 @@ export const videos: Record<VideoKey, SiteVideo> = {
       en: "A phone on a gimbal films a product.",
     },
     brief: "No people. Phone on a gimbal or small tripod recording a product, vertical 4:5 crop.",
-    fallback: "mockContent",
+    fallback: "fmtReel",
   },
   formatCarousel: {
     mp4: null,
@@ -90,7 +92,7 @@ export const videos: Record<VideoKey, SiteVideo> = {
       en: "Printed flyers and business cards in natural light.",
     },
     brief: "No people. Printed flyers, business cards and brochures on a table, slow pan, natural light.",
-    fallback: "mockCarousel",
+    fallback: "fmtCarousel",
   },
   formatAd: {
     mp4: null,
@@ -99,16 +101,18 @@ export const videos: Record<VideoKey, SiteVideo> = {
       en: "A ring light switches on in an empty studio.",
     },
     brief: "No people. Ring light or softbox switching on in an empty studio, 4:5 crop.",
-    fallback: "mockAds",
+    fallback: "fmtAd",
   },
   studio: {
-    mp4: null,
+    mp4: "/videos/studio-anim.mp4",
+    poster: "/videos/studio-anim.jpg",
+    // TODO(client): replace with a real stock clip (unboxing or camera, no people) when provided.
+    source: { url: "scripts/mockups/anim.py", licence: "Direkt-branded animation, rendered from code" },
     description: {
       sq: "Kamera dhe drita studioje përgatiten për të filmuar produkte.",
       en: "A camera and studio lights set up to film products.",
     },
     brief: "No people. Wide, slow dolly past a camera, softboxes and products on a set. 16:9, 8-10 s.",
-    fallback: "studio",
   },
   // Service page header (digital-marketing). Until the clip exists, its mockup shows.
   svcDigitalMarketing: {

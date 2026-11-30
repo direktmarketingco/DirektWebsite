@@ -110,20 +110,24 @@ const sq: Dictionary = {
     market: {
       title: "Klientët tuaj janë tashmë në telefon.",
       sub: "Sa njerëz mund të arrijnë sot reklamat në rrjetet sociale, sipas DataReportal.",
+      lockTitle: "Njoftime nga tregu",
       stats: [
         {
+          app: "Instagram · Shqipëri",
           value: "1,35 mln",
           label: "njerëz në Shqipëri mund të arrihen me reklama në Instagram",
           source: "DataReportal, Digital 2026: Albania (të dhëna të tetorit 2025)",
           href: "https://datareportal.com/reports/digital-2026-albania",
         },
         {
+          app: "TikTok · Shqipëri",
           value: "1,23 mln",
           label: "të rritur në Shqipëri mund të arrihen me reklama në TikTok",
           source: "DataReportal, Digital 2026: Albania (të dhëna të tetorit 2025)",
           href: "https://datareportal.com/reports/digital-2026-albania",
         },
         {
+          app: "Facebook · Kosovë",
           value: "855 mijë",
           label: "njerëz në Kosovë mund të arrihen me reklama në Facebook",
           source: "DataReportal, Digital 2026: Kosovo (të dhëna të tetorit 2025)",
@@ -857,6 +861,27 @@ const sq: Dictionary = {
       whatsappText:
         "Përshëndetje Direkt! Bëra vlerësimin e marketingut dhe mora {score}/100. Do të doja analizën falas.",
     },
+    guide: {
+      areasTitle: "Çfarë kontrollojmë",
+      areasSub: "Dhjetë pyetje në tri fusha. Çdo «po» vlen 10 pikë.",
+      points: "{n} pikë",
+      scaleTitle: "Si lexohet rezultati",
+      scaleSub: "Rezultati nga 0 deri në 100 ju vendos në një nga tri nivelet.",
+      getTitle: "Çfarë merrni në fund",
+      get: [
+        "Rezultatin nga 100 dhe pikët për secilën fushë",
+        "Deri në pesë ndryshime konkrete, sipas përgjigjeve tuaja",
+        "Këshilla të përshtatura për llojin e biznesit dhe qëllimin tuaj",
+        "Nëse doni, një analizë falas nga ekipi ynë në WhatsApp ose email",
+      ],
+      faqTitle: "Pyetje për vlerësimin",
+      faq: [
+        { q: "A është vërtet falas?", a: "Po. Rezultatin e shihni menjëherë në ekran, pa pagesë dhe pa detyrim." },
+        { q: "A më duhet të jap email-in?", a: "Jo. Kontakti kërkohet vetëm nëse doni që ekipi ynë t'ju dërgojë analizën falas." },
+        { q: "Çfarë ndodh me përgjigjet e mia?", a: "Përgjigjet mbeten në shfletuesin tuaj. Na arrijnë vetëm nëse plotësoni formularin për analizën falas." },
+        { q: "Sa shpesh ta bëj?", a: "Një herë në tre muaj mjafton për të parë nëse ndryshimet që bëtë po funksionojnë." },
+      ],
+    },
     privacyNote: "Përgjigjet mbeten në shfletuesin tuaj, përveç nëse na i dërgoni.",
   },
 
@@ -868,6 +893,8 @@ const sq: Dictionary = {
     relatedTitle: "Doni ta bëjmë ne për ju?",
     relatedCta: "Shiko shërbimin",
     more: "Lexo artikullin",
+    topicsTitle: "Temat",
+    featured: "Më i ri",
     others: "Artikuj të tjerë",
   },
 
