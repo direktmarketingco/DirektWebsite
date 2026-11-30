@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { locales, localeTags, type Locale } from "@/i18n/config";
+import { defaultLocale, locales, localeTags, type Locale } from "@/i18n/config";
 import { site } from "@/content/site";
 
 type PageMetaInput = {
@@ -22,8 +22,8 @@ export function pageMetadata({
 }: PageMetaInput): Metadata {
   const languages: Record<string, string> = {};
   for (const code of locales) languages[localeTags[code].html] = `/${code}${path}`;
-  // x-default points at the unprefixed URL, which redirects by language.
-  languages["x-default"] = path || "/";
+  // x-default points at the Albanian page, the main language.
+  languages["x-default"] = `/${defaultLocale}${path}`;
 
   return {
     title: absoluteTitle ? { absolute: title } : title,

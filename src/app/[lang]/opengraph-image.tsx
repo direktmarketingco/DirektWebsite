@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { hasLocale } from "@/i18n/config";
+import { defaultLocale, hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
 export const alt = "Direkt Marketing";
@@ -22,7 +22,7 @@ async function loadFont(text: string) {
 
 export default async function OpenGraphImage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
-  const dict = await getDictionary(hasLocale(lang) ? lang : "en");
+  const dict = await getDictionary(hasLocale(lang) ? lang : defaultLocale);
   const tagline = dict.meta.ogTagline;
   const font = await loadFont(`${tagline}direkt`);
 

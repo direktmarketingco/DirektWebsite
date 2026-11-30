@@ -2,7 +2,8 @@ export const locales = ["sq", "en"] as const;
 
 export type Locale = (typeof locales)[number];
 
-export const defaultLocale: Locale = "en";
+/** Albanian is the main language; English is the second option. */
+export const defaultLocale: Locale = "sq";
 
 export const localeLabels: Record<Locale, { short: string; name: string }> = {
   sq: { short: "SQ", name: "Shqip" },
