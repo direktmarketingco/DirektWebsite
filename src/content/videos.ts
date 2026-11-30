@@ -103,16 +103,19 @@ export const videos: Record<VideoKey, SiteVideo> = {
     brief: "No people. Ring light or softbox switching on in an empty studio, 4:5 crop.",
     fallback: "fmtAd",
   },
+  // Stock: Mixkit "Close shot on a DSLR camera" (no people), forward + reversed for a seamless 12 s loop.
   studio: {
-    mp4: "/videos/studio-anim.mp4",
-    poster: "/videos/studio-anim.jpg",
-    // TODO(client): replace with a real stock clip (unboxing or camera, no people) when provided.
-    source: { url: "scripts/mockups/anim.py", licence: "Direkt-branded animation, rendered from code" },
+    mp4: "/videos/studio-camera.mp4",
+    poster: "/videos/studio-camera.jpg",
     description: {
-      sq: "Kamera dhe drita studioje përgatiten për të filmuar produkte.",
-      en: "A camera and studio lights set up to film products.",
+      sq: "Një kamerë profesionale e filmuar nga afër në dritën e studios.",
+      en: "A professional camera filmed close up in studio light.",
     },
-    brief: "No people. Wide, slow dolly past a camera, softboxes and products on a set. 16:9, 8-10 s.",
+    brief: "No people. Camera or studio set, slow movement. 16:9, 8-12 s.",
+    source: {
+      url: "https://mixkit.co/free-stock-video/close-shot-on-a-dslr-camera-44076/",
+      licence: "Mixkit Free License",
+    },
   },
   // Service page header (digital-marketing). Until the clip exists, its mockup shows.
   svcDigitalMarketing: {
