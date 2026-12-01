@@ -43,6 +43,8 @@ export const videoKeys = [
   "svcWebDesign",
   "svcBranding",
   "svcSeo",
+  "aboutCity",
+  "checkGrowth",
 ] as const;
 
 export type VideoKey = (typeof videoKeys)[number];
@@ -118,18 +120,22 @@ export const videos: Record<VideoKey, SiteVideo> = {
     },
   },
   // Service page header (digital-marketing). Until the clip exists, its mockup shows.
+  // Stock: Mixkit "Colorful marketing data HUD graph animation" (no people).
   svcDigitalMarketing: {
-    mp4: null,
+    mp4: "/videos/svc-digital-marketing.mp4",
+    poster: "/videos/svc-digital-marketing.jpg",
+    source: { url: "https://mixkit.co/free-stock-video/colorful-marketing-data-hud-graph-animation-5437/", licence: "Mixkit Free License" },
     description: { sq: "Një panel analitike në ekran.", en: "An analytics dashboard on a screen." },
     brief: "Analytics dashboard on a monitor, slow push-in, no people.",
-    fallback: "mockReport",
   },
   // Service page header (social-media). Until the clip exists, its mockup shows.
+  // Stock: Mixkit "Black phone on laptop" (no people).
   svcSocialMedia: {
-    mp4: null,
+    mp4: "/videos/svc-social-media.mp4",
+    poster: "/videos/svc-social-media.jpg",
+    source: { url: "https://mixkit.co/free-stock-video/black-phone-on-laptop-247/", licence: "Mixkit Free License" },
     description: { sq: "Një telefon mbi tavolinë që merr njoftime.", en: "A phone on a desk receiving notifications." },
     brief: "Phone on a stand scrolling a social feed by itself (screen recording composited) or a phone lighting up with notifications on a desk. No hands.",
-    fallback: "mockSocial",
   },
   // Service page header (paid-ads). Until the clip exists, its mockup shows.
   svcPaidAds: {
@@ -146,11 +152,13 @@ export const videos: Record<VideoKey, SiteVideo> = {
     fallback: "mockProduct",
   },
   // Service page header (content-video). Until the clip exists, its mockup shows.
+  // Stock: Mixkit "Lens focus of a DSLR camera" (no people).
   svcContentVideo: {
-    mp4: null,
+    mp4: "/videos/svc-content-video.mp4",
+    poster: "/videos/svc-content-video.jpg",
+    source: { url: "https://mixkit.co/free-stock-video/lens-focus-of-a-dslr-camera-2378/", licence: "Mixkit Free License" },
     description: { sq: "Një kamerë mbi trekëmbësh që regjistron.", en: "A camera on a tripod recording." },
     brief: "Close-up of a camera lens focusing / DSLR on a tripod recording. No people.",
-    fallback: "mockContent",
   },
   // Service page header (web-design). Until the clip exists, its mockup shows.
   svcWebDesign: {
@@ -172,5 +180,24 @@ export const videos: Record<VideoKey, SiteVideo> = {
     description: { sq: "Një hartë me një shenjë vendndodhjeje në ekran.", en: "A map with a location pin on a screen." },
     brief: "A phone or screen showing a map with a location pin dropping. No hands.",
     fallback: "mockSeo",
+  },
+  // Stock: Mixkit "Tour high above a city at dusk" (no people), forward + reversed loop.
+  aboutCity: {
+    mp4: "/videos/about-city.mp4",
+    poster: "/videos/about-city.jpg",
+    description: { sq: "Një qytet i parë nga lart në muzg.", en: "A city seen from above at dusk." },
+    brief: "Aerial city at dusk, no people.",
+    source: { url: "https://mixkit.co/free-stock-video/tour-high-above-a-city-at-dusk-41375/", licence: "Mixkit Free License" },
+  },
+  // Stock: Mixkit "HUD style animated data graph growth trend visualization" (no people).
+  checkGrowth: {
+    mp4: "/videos/check-growth.mp4",
+    poster: "/videos/check-growth.jpg",
+    description: { sq: "Grafikë të dhënash që rriten në një ekran.", en: "Data graphs growing on a screen." },
+    brief: "Data or graph animation, no people.",
+    source: {
+      url: "https://mixkit.co/free-stock-video/hud-style-animated-data-graph-growth-trend-visualization-5396/",
+      licence: "Mixkit Free License",
+    },
   },
 };

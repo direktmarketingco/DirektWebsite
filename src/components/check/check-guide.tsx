@@ -1,6 +1,7 @@
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { format } from "@/lib/format";
+import { VideoSlot } from "@/components/ui/video-slot";
 import { areaGroups, POINTS, type AreaKey } from "./quiz-model";
 
 /** Score ranges, matching bandOf() in quiz-model. */
@@ -15,7 +16,7 @@ const levels = [
  * how to read the score, what you get, and the questions people ask about it.
  * Job: make the check feel worth three minutes before and after taking it.
  */
-export function CheckGuide({ dict }: { locale: Locale; dict: Dictionary }) {
+export function CheckGuide({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const c = dict.check;
   const g = c.guide;
   const groups = areaGroups(c.questions);
@@ -80,18 +81,29 @@ export function CheckGuide({ dict }: { locale: Locale; dict: Dictionary }) {
       </section>
 
       <section aria-labelledby="check-get-title" className="section-y-sm">
-        <div className="page-x grid grid-cols-12 gap-x-6 gap-y-8">
-          <h2 id="check-get-title" className="type-h2 col-span-12 lg:col-span-4">
-            {g.getTitle}
-          </h2>
-          <ul className="col-span-12 grid gap-x-8 border-b border-line sm:grid-cols-2 lg:col-span-8">
-            {g.get.map((line) => (
-              <li key={line} className="flex gap-3 border-t border-line py-4 text-[1.0625rem] leading-snug font-[540]">
-                <span aria-hidden="true" className="mt-2 size-2 shrink-0 rounded-full bg-accent" />
-                {line}
-              </li>
-            ))}
-          </ul>
+        <div className="page-x grid grid-cols-12 items-center gap-x-6 gap-y-10">
+          <div className="col-span-12 lg:col-span-6">
+            <h2 id="check-get-title" className="type-h2">
+              {g.getTitle}
+            </h2>
+            <ul className="mt-8 border-b border-line">
+              {g.get.map((line) => (
+                <li key={line} className="flex gap-3 border-t border-line py-4 text-[1.0625rem] leading-snug font-[540]">
+                  <span aria-hidden="true" className="mt-2 size-2 shrink-0 rounded-full bg-accent" />
+                  {line}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="col-span-12 lg:col-span-6">
+            <VideoSlot
+              name="checkGrowth"
+              locale={locale}
+              tone="dark"
+              controls={{ pause: dict.home.studio.pause, play: dict.home.studio.play }}
+              className="aspect-[4/3] rounded-[var(--radius-lg)]"
+            />
+          </div>
         </div>
       </section>
     </>

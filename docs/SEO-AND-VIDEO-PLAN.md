@@ -62,6 +62,11 @@ files in `public/videos`); a real stock clip can replace the studio band one.
 | Branding | `svcBranding` | Printer printing business cards, colour swatches | "printing press business cards" | `/public/videos/svc-branding.mp4` |
 | SEO | `svcSeo` | Map on a screen with a location pin | "map location pin screen" | `/public/videos/svc-seo.mp4` |
 
+In place (1 Dec 2026): home black band (DSLR close-up), Marketing dixhital (marketing data HUD),
+Rrjete sociale (phone on laptop), Foto dhe video (lens focus), About (city at dusk), Health check
+(growth graph). All Mixkit, no people. Still open: Reklama, Marketing produkti, Web design,
+Branding, SEO (their mockups show until a clip is added).
+
 Candidates already found (check each for people before using):
 - Mixkit, "Close shot on a DSLR camera": https://mixkit.co/free-stock-video/close-shot-on-a-dslr-camera-44076/ (hero frame 3 or content-video)
 - Mixkit, "Stage lights turning on and off": https://mixkit.co/free-stock-video/stage-lights-turning-on-and-off-25473/ (studio band)

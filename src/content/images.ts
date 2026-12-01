@@ -16,7 +16,6 @@ export type SiteImage = {
 };
 
 export const imageKeys = [
-  "city",
   "studio",
   "mockSocial",
   "mockCarousel",
@@ -35,17 +34,6 @@ export const imageKeys = [
 export type ImageKey = (typeof imageKeys)[number];
 
 export const images: Record<ImageKey, SiteImage> = {
-  city: {
-    src: "https://images.unsplash.com/photo-1631028495615-b327baf94119",
-    width: 4000,
-    height: 2667,
-    alt: {
-      en: "People walk across Skanderbeg Square in Tirana at sunset, with the National History Museum mosaic in the background.",
-      sq: "Njerëz shëtisin në sheshin Skënderbej në Tiranë në perëndim të diellit, me mozaikun e Muzeut Historik Kombëtar në sfond.",
-    },
-    credit: { name: "Adventure Albania (Dirk Pohlers)", url: "https://unsplash.com/@adventurealbania" },
-    position: "50% 65%",
-  },
   // No people: an empty photo studio set. Background of the black studio band until its video arrives.
   studio: {
     src: "https://images.unsplash.com/photo-1471341971476-ae15ff5dd4ea",

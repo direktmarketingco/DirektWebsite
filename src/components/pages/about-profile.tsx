@@ -5,7 +5,7 @@ import { serviceSlugs } from "@/content/services";
 import { whatsappLink } from "@/content/site";
 import { ButtonLink, TextLink } from "@/components/ui/button";
 import { LogoMark } from "@/components/ui/logo";
-import { Photo } from "@/components/ui/photo";
+import { VideoSlot } from "@/components/ui/video-slot";
 
 /**
  * About as a profile page (docs/DESIGN.md section 11). Job: answer "who are
@@ -119,10 +119,11 @@ export function AboutMarket({ locale, dict }: { locale: Locale; dict: Dictionary
           <p className="type-statement mt-6">{t.marketBody}</p>
         </div>
         <div className="col-span-12 lg:col-span-6">
-          <Photo
-            name="city"
+          <VideoSlot
+            name="aboutCity"
             locale={locale}
-            sizes="(min-width: 1024px) 45vw, 100vw"
+            tone="dark"
+            controls={{ pause: dict.home.studio.pause, play: dict.home.studio.play }}
             className="aspect-[4/3] rounded-[var(--radius-md)]"
           />
         </div>
