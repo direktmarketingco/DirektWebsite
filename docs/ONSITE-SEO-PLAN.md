@@ -11,6 +11,9 @@ is **not** part of this task.
 - Hosting: this server. `docker compose up -d --build` serves the app on `127.0.0.1:3001`, Nginx proxies `direktmarketing.dev` to it (see `docker-compose.yml`, `Dockerfile`).
 - Google Business Profile: verified on 1 Dec 2026, category "Marketing agency", service-area business (street address hidden), phone **069 419 9128**.
 - Google review link: `https://g.page/r/CR6kG9-DvXwxEAI/review`
+- Google Maps link of the profile (use in `sameAs` and the contact page): `https://maps.google.com/maps?cid=3565933379052086302` (place ID `ChIJUUXWh6itYQ4RHqQb34O9fDE`)
+- Opening hours set on the Google profile on 1 Dec 2026: **Monday to Friday 09:00–18:00, Saturday and Sunday closed**. Use exactly these on the site.
+- Services on the Google profile (same 8 as the site, in Albanian): Marketing dixhital; Menaxhim i rrjeteve sociale; Reklama në Facebook, Instagram dhe Google; Marketing produkti; Foto dhe video për rrjete sociale; Krijim faqe interneti; Branding dhe krijim logo; SEO dhe Profili i Biznesit në Google.
 - Problem to solve: Google autocorrects "Direkt Marketing" to the generic "direct marketing". The site must make the brand an unmistakable entity: same name everywhere, city next to it, Organization data with links to every profile.
 
 ## Rules (do not break these)
@@ -38,8 +41,6 @@ is **not** part of this task.
 | WhatsApp and Viber numbers (same as 069 419 9128?) | contact buttons | hide Viber (`viber: null`) |
 | Legal company name and **NIPT** | footer, `legalName`, `taxID` | leave `registration: null` |
 | City shown publicly (Tirana) | footer, schema `addressLocality` | Tirana |
-| Real opening hours (staffed). Must also replace "Open 24 hours" on the Google profile | footer, contact, schema | do not publish hours |
-| Google Maps link of the profile (Share button on the profile) | `sameAs`, contact page | add later |
 | Real URLs of Instagram, Facebook, TikTok, LinkedIn, YouTube | footer, `sameAs` | remove the ones that don't exist |
 | Google Search Console HTML-tag code (or confirm DNS TXT is done) | verification | owner does DNS at registrar |
 | Bing Webmaster Tools code | verification | skip |
@@ -145,7 +146,6 @@ Show the owner the current text and apply their corrections.
 ## Report back to the owner
 
 End with a short list: what was changed, what is still waiting on them (from the Step 1 table), and these reminders:
-1. Change "Open 24 hours" on the Google profile to the same real hours as the site.
-2. Add `https://direktmarketing.dev` as the website on the Google profile.
-3. Submit the sitemap in Search Console and Bing Webmaster Tools.
+1. If the hours or services on the site ever change, change them on the Google profile the same day.
+2. Submit the sitemap in Search Console and Bing Webmaster Tools.
 4. Publish one new blog article every two weeks, each answering one real question clients ask and linking to its service page.
