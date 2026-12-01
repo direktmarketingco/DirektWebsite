@@ -148,4 +148,4 @@ Show the owner the current text and apply their corrections.
 End with a short list: what was changed, what is still waiting on them (from the Step 1 table), and these reminders:
 1. If the hours or services on the site ever change, change them on the Google profile the same day.
 2. Submit the sitemap in Search Console and Bing Webmaster Tools.
-4. Publish one new blog article every two weeks, each answering one real question clients ask and linking to its service page.
+3. Publish one new blog article every two weeks, each answering one real question clients ask and linking to its service page.
